@@ -1,0 +1,33 @@
+{
+  "name": "seo-client-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "proto": "node scripts/panel-server.mjs",
+    "start": "node scripts/panel-server.mjs",
+    "sheets:seed": "node scripts/seed-sheets.mjs",
+    "sheets:build": "node scripts/build-dashboard.mjs",
+    "sheets:pull": "node scripts/pull-sheets.mjs",
+    "sheets:xlsx": "node scripts/export-xlsx.mjs",
+    "gsc:auth": "node scripts/gsc-auth.mjs && node scripts/gsc-sync.mjs",
+    "gsc:sync": "node scripts/gsc-sync.mjs"
+  },
+  "dependencies": {
+    "@heroicons/react": "^2.2.0",
+    "googleapis": "^176.0.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "typescript": "^5.8.2",
+    "xlsx": "^0.18.5"
+  }
+}

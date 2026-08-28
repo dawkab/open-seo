@@ -1,0 +1,6 @@
+id,label,value,share,changeLabel,direction,note
+cta_click,Kliknięcia w CTA,47,40%,+11%,up,
+phone_click,Kliknięcia telefonu,39,33%,+8%,up,
+form_submit,Wysłane formularze,32,27%,+14%,up,
+email_click,Kliknięcia e-mail,0,0%,0,flat,"typ dostępny, obecnie nieaktywny"
+booking_complete,Rezerwacje,0,0%,0,flat,przykład typu konfigurowalnego per klient

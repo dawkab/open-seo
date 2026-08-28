@@ -1,0 +1,24 @@
+# Domena: seo.caravaggioai.online
+http:
+  routers:
+    seo_caravaggioai_online-http:
+      entryPoints:
+        - http
+      rule: Host(`seo.caravaggioai.online`)
+      middlewares:
+        - redirect-to-https
+      service: seo_caravaggioai_online
+    seo_caravaggioai_online-https:
+      entryPoints:
+        - https
+      rule: Host(`seo.caravaggioai.online`)
+      tls:
+        certResolver: letsencrypt
+      middlewares:
+        - gzip
+      service: seo_caravaggioai_online
+  services:
+    seo_caravaggioai_online:
+      loadBalancer:
+        servers:
+          - url: "http://host.docker.internal:3036"

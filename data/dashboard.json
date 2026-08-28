@@ -1,0 +1,1551 @@
+{
+  "meta": {
+    "source": "sheets-csv",
+    "builtAt": "2026-08-28T13:33:15.785Z",
+    "gsc": {
+      "syncedAt": "2026-08-28T13:33:15.735Z",
+      "siteUrl": "https://www.dopplerinstytut.pl/",
+      "range": "2026-07-28 → 2026-08-25"
+    }
+  },
+  "client": {
+    "name": "Doppler Instytut",
+    "domain": "dopplerinstytut.pl",
+    "status": "Współpraca aktywna · miesiąc 1/3",
+    "periodLabel": "Sierpień 2026",
+    "firstMonthLabel": "Sierpień 2026",
+    "cooperationStart": "5 sierpnia 2026"
+  },
+  "overview": {
+    "kpis": [
+      {
+        "id": "organicTraffic",
+        "label": "Ruch organiczny",
+        "displayValue": "6 720",
+        "startDisplay": "6 480",
+        "changeLabel": "+4%",
+        "direction": "up"
+      },
+      {
+        "id": "conversions",
+        "label": "Konwersje kontaktowe",
+        "displayValue": "118",
+        "startDisplay": "108",
+        "changeLabel": "+9%",
+        "direction": "up"
+      },
+      {
+        "id": "conversionRate",
+        "label": "Współczynnik konwersji",
+        "displayValue": "1,8%",
+        "startDisplay": "1,7%",
+        "changeLabel": "+0,1 pp",
+        "direction": "up"
+      },
+      {
+        "id": "top10Keywords",
+        "label": "Frazy w TOP 10",
+        "displayValue": "86",
+        "startDisplay": "81",
+        "changeLabel": "+5",
+        "direction": "up"
+      }
+    ],
+    "cooperationEffects": {
+      "title": "Łącznie od startu współpracy",
+      "sinceLabel": "od 5 sierpnia 2026 · podsumowanie efektów",
+      "items": [
+        {
+          "label": "Wejścia organiczne",
+          "valueLabel": "6 720",
+          "detail": "w bieżącym miesiącu współpracy (miesiąc 1)"
+        },
+        {
+          "label": "Konwersje kontaktowe",
+          "valueLabel": "118",
+          "detail": "CTA, telefon i formularz z ruchu SEO"
+        },
+        {
+          "label": "Frazy w TOP 10",
+          "valueLabel": "86",
+          "detail": "aktualnie · punkt startowy po audycie: 81"
+        }
+      ]
+    },
+    "monthlyTrend": [
+      {
+        "month": "Lut",
+        "traffic": 0,
+        "conversions": 0
+      },
+      {
+        "month": "Mar",
+        "traffic": 6120,
+        "conversions": 96
+      },
+      {
+        "month": "Kwi",
+        "traffic": 6280,
+        "conversions": 101
+      },
+      {
+        "month": "Maj",
+        "traffic": 6410,
+        "conversions": 104
+      },
+      {
+        "month": "Cze",
+        "traffic": 6350,
+        "conversions": 99
+      },
+      {
+        "month": "Lip",
+        "traffic": 6480,
+        "conversions": 108
+      },
+      {
+        "month": "Sie",
+        "traffic": 6720,
+        "conversions": 118
+      }
+    ],
+    "conversionBreakdown": [
+      {
+        "label": "Kliknięcia w CTA",
+        "value": 47
+      },
+      {
+        "label": "Kliknięcia telefonu",
+        "value": 39
+      },
+      {
+        "label": "Wysłane formularze",
+        "value": 32
+      }
+    ],
+    "conversionFunnel": [
+      {
+        "label": "Wejścia organiczne",
+        "value": 6720
+      },
+      {
+        "label": "Dotarło do strony kontaktu / CTA",
+        "value": 1240
+      },
+      {
+        "label": "Kliknęło CTA lub telefon",
+        "value": 310
+      },
+      {
+        "label": "Wysłało formularz lub zadzwoniło",
+        "value": 118
+      }
+    ],
+    "landingPages": [
+      {
+        "page": "/embolizacja",
+        "clicks": 420,
+        "changeLabel": "+12%",
+        "direction": "up",
+        "conversions": 19
+      },
+      {
+        "page": "/zylaki",
+        "clicks": 580,
+        "changeLabel": "+6%",
+        "direction": "up",
+        "conversions": 24
+      },
+      {
+        "page": "/skleroterapia",
+        "clicks": 390,
+        "changeLabel": "+5%",
+        "direction": "up",
+        "conversions": 16
+      },
+      {
+        "page": "/usg-doppler",
+        "clicks": 310,
+        "changeLabel": "+3%",
+        "direction": "up",
+        "conversions": 14
+      },
+      {
+        "page": "/kontakt",
+        "clicks": 265,
+        "changeLabel": "+8%",
+        "direction": "up",
+        "conversions": 28
+      }
+    ],
+    "keywordsPreview": [
+      {
+        "phrase": "doppler instytut",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "change": 0
+      },
+      {
+        "phrase": "instytut dopplera",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "change": 0
+      },
+      {
+        "phrase": "instytut doppler",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "change": 0
+      },
+      {
+        "phrase": "doppler instytut warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "change": 0
+      },
+      {
+        "phrase": "łukasz paluch flebolog",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "change": 0
+      }
+    ],
+    "cooperationDirections": {
+      "title": "Kierunki rozwoju",
+      "intro": "Zgodnie z umową: widoczność kluczowych zabiegów, pozycja ekspercka w embolizacji, ruch z Google i kontakty — bez gwarancji konkretnych wyników.",
+      "items": [
+        {
+          "label": "Widoczność TOP 10 kluczowych zabiegów",
+          "description": "Wzmacnianie stron zabiegów, badań i schorzeń w organicznych wynikach Google.",
+          "status": "progress",
+          "statusLabel": "W toku",
+          "signal": "Priorytet miesiąca 1: fundament, audyt i pierwsze optymalizacje"
+        },
+        {
+          "label": "Pozycja ekspercka w embolizacji",
+          "description": "Umocnienie Doppler Instytut jako lidera merytorycznego w obszarze embolizacji.",
+          "status": "progress",
+          "statusLabel": "W toku",
+          "signal": "Klaster tematyczny i priorytetowe podstrony pod embolizację"
+        },
+        {
+          "label": "Wejścia z Google i działania kontaktowe",
+          "description": "Więcej wartościowego ruchu organicznego oraz przejść do CTA, telefonu i formularza.",
+          "status": "progress",
+          "statusLabel": "W toku",
+          "signal": "Pomiar konwersji + ścieżki użytkownika na stronach zabiegów"
+        },
+        {
+          "label": "Struktura treści, linkowanie i użyteczność",
+          "description": "Lepsza struktura Serwisu, linkowanie wewnętrzne oraz drobne usprawnienia UX/UI.",
+          "status": "progress",
+          "statusLabel": "W toku",
+          "signal": "Pakiet wizualno-funkcjonalny + linkowanie wewnętrzne"
+        }
+      ]
+    },
+    "workPreview": {
+      "donePeriodLabel": "Sierpień 2026 · miesiąc 1",
+      "planPeriodLabel": "Plan na wrzesień · miesiąc 2",
+      "done": [
+        "Uzyskanie i weryfikacja dostępów: Google Search Console, GA4/GTM, CMS",
+        "Audyt techniczny, treściowy i strukturalny Serwisu + przegląd danych w GSC/GA4",
+        "Mapa słów kluczowych i priorytetów (nacisk: embolizacja oraz kluczowe zabiegi)",
+        "Wartości bazowe i propozycja KPI kierunkowych (ocena kierunku, bez gwarancji wyniku)",
+        "Pierwsze optymalizacje priorytetowych podstron zabiegowych (m.in. embolizacja, żylaki)",
+        "Pakiet drobnych usprawnień wizualnych i funkcjonalnych: menu, typografia, kafelki CTA, spacing"
+      ],
+      "plan": [
+        "Rozbudowa lub aktualizacja priorytetowych podstron zabiegowych i artykułów",
+        "Start pierwszego klastra tematycznego wokół embolizacji",
+        "Kolejna runda linkowania wewnętrznego (zabiegi ↔ blog ↔ kontakt)",
+        "Rozpoczęcie pozyskiwania publikacji i wartościowych linków zewnętrznych"
+      ]
+    }
+  },
+  "conversions": {
+    "kpis": [
+      {
+        "label": "Konwersje łącznie",
+        "displayValue": "118",
+        "changeLabel": "+9%",
+        "direction": "up",
+        "hint": "vs poprzedni okres"
+      },
+      {
+        "label": "Współczynnik konwersji",
+        "displayValue": "1,8%",
+        "changeLabel": "+0,1 pp",
+        "direction": "up",
+        "hint": "z ruchu organicznego"
+      },
+      {
+        "label": "Formularze",
+        "displayValue": "32",
+        "changeLabel": "+14%",
+        "direction": "up",
+        "hint": "event: form_submit"
+      },
+      {
+        "label": "Telefony",
+        "displayValue": "39",
+        "changeLabel": "+8%",
+        "direction": "up",
+        "hint": "event: phone_click"
+      }
+    ],
+    "types": [
+      {
+        "id": "cta_click",
+        "label": "Kliknięcia w CTA",
+        "value": 47,
+        "share": "40%",
+        "changeLabel": "+11%",
+        "direction": "up"
+      },
+      {
+        "id": "phone_click",
+        "label": "Kliknięcia telefonu",
+        "value": 39,
+        "share": "33%",
+        "changeLabel": "+8%",
+        "direction": "up"
+      },
+      {
+        "id": "form_submit",
+        "label": "Wysłane formularze",
+        "value": 32,
+        "share": "27%",
+        "changeLabel": "+14%",
+        "direction": "up"
+      },
+      {
+        "id": "email_click",
+        "label": "Kliknięcia e-mail",
+        "value": 0,
+        "share": "0%",
+        "changeLabel": "0",
+        "direction": "flat",
+        "note": "typ dostępny, obecnie nieaktywny"
+      },
+      {
+        "id": "booking_complete",
+        "label": "Rezerwacje",
+        "value": 0,
+        "share": "0%",
+        "changeLabel": "0",
+        "direction": "flat",
+        "note": "przykład typu konfigurowalnego per klient"
+      }
+    ],
+    "funnel": [
+      {
+        "label": "Wejścia organiczne",
+        "value": 6720
+      },
+      {
+        "label": "Dotarło do strony kontaktu / CTA",
+        "value": 1240
+      },
+      {
+        "label": "Kliknęło CTA lub telefon",
+        "value": 310
+      },
+      {
+        "label": "Wysłało formularz lub zadzwoniło",
+        "value": 118
+      }
+    ],
+    "trend": [
+      {
+        "month": "Lut",
+        "conversions": 0,
+        "rate": 0
+      },
+      {
+        "month": "Mar",
+        "conversions": 96,
+        "rate": 1.57
+      },
+      {
+        "month": "Kwi",
+        "conversions": 101,
+        "rate": 1.61
+      },
+      {
+        "month": "Maj",
+        "conversions": 104,
+        "rate": 1.62
+      },
+      {
+        "month": "Cze",
+        "conversions": 99,
+        "rate": 1.56
+      },
+      {
+        "month": "Lip",
+        "conversions": 108,
+        "rate": 1.67
+      },
+      {
+        "month": "Sie",
+        "conversions": 118,
+        "rate": 1.76
+      }
+    ],
+    "topPages": [
+      {
+        "page": "/kontakt",
+        "conversions": 28,
+        "changeLabel": "+8%",
+        "direction": "up",
+        "rate": "10,6%"
+      },
+      {
+        "page": "/zylaki",
+        "conversions": 24,
+        "changeLabel": "+6%",
+        "direction": "up",
+        "rate": "4,1%"
+      },
+      {
+        "page": "/embolizacja",
+        "conversions": 19,
+        "changeLabel": "+12%",
+        "direction": "up",
+        "rate": "4,5%"
+      },
+      {
+        "page": "/skleroterapia",
+        "conversions": 16,
+        "changeLabel": "+5%",
+        "direction": "up",
+        "rate": "4,1%"
+      },
+      {
+        "page": "/usg-doppler",
+        "conversions": 14,
+        "changeLabel": "+3%",
+        "direction": "up",
+        "rate": "4,5%"
+      }
+    ]
+  },
+  "seo": {
+    "kpis": [
+      {
+        "label": "Kliknięcia",
+        "displayValue": "4333",
+        "changeLabel": "-7%",
+        "direction": "down",
+        "hint": "vs poprzedni okres · GSC"
+      },
+      {
+        "label": "Wyświetlenia",
+        "displayValue": "221 914",
+        "changeLabel": "-5%",
+        "direction": "down",
+        "hint": "vs poprzedni okres · GSC"
+      },
+      {
+        "label": "CTR",
+        "displayValue": "2,0%",
+        "changeLabel": "-0,0 pp",
+        "direction": "down",
+        "hint": "GSC"
+      },
+      {
+        "label": "Średnia pozycja",
+        "displayValue": "7,6",
+        "changeLabel": "+0,3",
+        "direction": "down",
+        "hint": "niższa = lepiej · GSC"
+      }
+    ],
+    "trend": [
+      {
+        "month": "Lut",
+        "clicks": 1003,
+        "impressions": 50919,
+        "ctr": 2,
+        "position": 6.5
+      },
+      {
+        "month": "Mar",
+        "clicks": 4440,
+        "impressions": 240553,
+        "ctr": 1.8,
+        "position": 6
+      },
+      {
+        "month": "Kwi",
+        "clicks": 4593,
+        "impressions": 257849,
+        "ctr": 1.8,
+        "position": 6.4
+      },
+      {
+        "month": "Maj",
+        "clicks": 4743,
+        "impressions": 253720,
+        "ctr": 1.9,
+        "position": 7.5
+      },
+      {
+        "month": "Cze",
+        "clicks": 4796,
+        "impressions": 266363,
+        "ctr": 1.8,
+        "position": 7.4
+      },
+      {
+        "month": "Lip",
+        "clicks": 5121,
+        "impressions": 255519,
+        "ctr": 2,
+        "position": 7.3
+      },
+      {
+        "month": "Sie",
+        "clicks": 3657,
+        "impressions": 188000,
+        "ctr": 1.9,
+        "position": 7.6
+      }
+    ],
+    "topPages": [
+      {
+        "page": "/",
+        "clicks": 1322,
+        "impressions": 21902,
+        "ctr": "6,0%",
+        "position": 6.8,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/cennik",
+        "clicks": 655,
+        "impressions": 30890,
+        "ctr": "2,1%",
+        "position": 6.1,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/o-nas/LukaszPaluch",
+        "clicks": 441,
+        "impressions": 10680,
+        "ctr": "4,1%",
+        "position": 4.7,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/umow-wizyte",
+        "clicks": 160,
+        "impressions": 4769,
+        "ctr": "3,4%",
+        "position": 2.9,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/leczone-schorzenia/zylaki-przymacicza",
+        "clicks": 156,
+        "impressions": 12415,
+        "ctr": "1,3%",
+        "position": 7.4,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/zabiegi/usg-doppler",
+        "clicks": 147,
+        "impressions": 33925,
+        "ctr": "0,4%",
+        "position": 8.9,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/leczone-schorzenia/zapalenie-tkanek-miekkich",
+        "clicks": 145,
+        "impressions": 5931,
+        "ctr": "2,4%",
+        "position": 4.9,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/leczone-schorzenia/obrzeki-przy-chorobach-tarczycy",
+        "clicks": 116,
+        "impressions": 9359,
+        "ctr": "1,2%",
+        "position": 6.8,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/kontakt",
+        "clicks": 111,
+        "impressions": 5084,
+        "ctr": "2,2%",
+        "position": 2.8,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/strefa-edukacji/pekajace-naczynka-u-dzieci",
+        "clicks": 97,
+        "impressions": 9713,
+        "ctr": "1,0%",
+        "position": 8.1,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/zabiegi/embolizacja-zylakow-przymacicza",
+        "clicks": 82,
+        "impressions": 6468,
+        "ctr": "1,3%",
+        "position": 7.6,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/zabiegi/ablacja-laserowa",
+        "clicks": 70,
+        "impressions": 5592,
+        "ctr": "1,3%",
+        "position": 10.4,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/o-nas/JudytaSamulJastrzebska",
+        "clicks": 69,
+        "impressions": 858,
+        "ctr": "8,0%",
+        "position": 3.7,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/o-nas/JoannaPodzielnaNowakWisniewska",
+        "clicks": 67,
+        "impressions": 807,
+        "ctr": "8,3%",
+        "position": 4.9,
+        "changeLabel": "",
+        "direction": "flat"
+      },
+      {
+        "page": "/leczone-schorzenia/zapalenie-tkanek-miekkich-cellulitis",
+        "clicks": 65,
+        "impressions": 13080,
+        "ctr": "0,5%",
+        "position": 7.1,
+        "changeLabel": "",
+        "direction": "flat"
+      }
+    ],
+    "gains": [
+      {
+        "page": "/embolizacja",
+        "metric": "Kliknięcia",
+        "changeLabel": "+12%",
+        "detail": "420 kliknięć"
+      },
+      {
+        "page": "/embolizacja-zylakow-przymacicza",
+        "metric": "Pozycja",
+        "changeLabel": "+4",
+        "detail": "18 → 14"
+      },
+      {
+        "page": "/kontakt",
+        "metric": "CTR",
+        "changeLabel": "+0,8 pp",
+        "detail": "5,7% → 6,5%"
+      }
+    ],
+    "losses": [
+      {
+        "page": "/pajakczki",
+        "metric": "Kliknięcia",
+        "changeLabel": "-4%",
+        "detail": "188 kliknięć"
+      },
+      {
+        "page": "/hemoroidy",
+        "metric": "Pozycja",
+        "changeLabel": "-2",
+        "detail": "16 → 18"
+      },
+      {
+        "page": "/blog/objawy-niewydolnosci-zylnej",
+        "metric": "CTR",
+        "changeLabel": "-0,3 pp",
+        "detail": "4,1% → 3,8%"
+      }
+    ]
+  },
+  "keywords": {
+    "summary": [
+      {
+        "label": "Frazy w TOP 3",
+        "displayValue": "24",
+        "changeLabel": "+3",
+        "direction": "up"
+      },
+      {
+        "label": "Frazy w TOP 10",
+        "displayValue": "86",
+        "changeLabel": "+5",
+        "direction": "up"
+      },
+      {
+        "label": "Frazy 11–20",
+        "displayValue": "61",
+        "changeLabel": "+2",
+        "direction": "up"
+      },
+      {
+        "label": "Monitorowane frazy",
+        "displayValue": "180",
+        "changeLabel": "+12",
+        "direction": "up"
+      }
+    ],
+    "items": [
+      {
+        "phrase": "doppler instytut",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut dopplera",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut doppler",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler instytut warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/cennik",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "łukasz paluch flebolog",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "judyta samul-jastrzębska",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/JudytaSamulJastrzebska",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dr paluch flebolog",
+        "volume": 0,
+        "start": 5,
+        "current": 6,
+        "target": 0,
+        "change": -1,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "down"
+      },
+      {
+        "phrase": "warszawski instytut naczyniowy",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut flebologii",
+        "volume": 0,
+        "start": 5,
+        "current": 3,
+        "target": 0,
+        "change": 2,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "doppler warszawski instytut naczyniowy",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dr paluch",
+        "volume": 0,
+        "start": 5,
+        "current": 5,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut flebologii dr paluch",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler instytut cennik",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "target": 0,
+        "change": 0,
+        "url": "/cennik",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler żył kończyn dolnych cena",
+        "volume": 0,
+        "start": 6,
+        "current": 5,
+        "target": 0,
+        "change": 1,
+        "url": "/cennik",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "doppler instytut opinie",
+        "volume": 0,
+        "start": 4,
+        "current": 4,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut dopplera warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "zapalenie tkanek miękkich",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/leczone-schorzenia/zapalenie-tkanek-miekkich",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "joanna podzielna nowak",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/JoannaPodzielnaNowakWisniewska",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "karboksyterapia",
+        "volume": 0,
+        "start": 7,
+        "current": 8,
+        "target": 0,
+        "change": -1,
+        "url": "/zabiegi/karboksyterapia",
+        "bucket": "top10",
+        "trend": "down"
+      },
+      {
+        "phrase": "żylaki przymacicza",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/leczone-schorzenia/zylaki-przymacicza",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "damian łasocha",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/DamianLasocha",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dopler instytut",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "flebolog warszawa",
+        "volume": 1600,
+        "start": 19,
+        "current": 8,
+        "target": 10,
+        "change": 0,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler miednicy mniejszej",
+        "volume": 0,
+        "start": 5,
+        "current": 5,
+        "target": 0,
+        "change": 0,
+        "url": "/zabiegi/usg-doppler",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "cellulitis",
+        "volume": 0,
+        "start": 5,
+        "current": 5,
+        "target": 0,
+        "change": 0,
+        "url": "/leczone-schorzenia/zapalenie-tkanek-miekkich-cellulitis",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler institute",
+        "volume": 0,
+        "start": 4,
+        "current": 1,
+        "target": 0,
+        "change": 3,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "up"
+      },
+      {
+        "phrase": "paluch flebolog",
+        "volume": 0,
+        "start": 4,
+        "current": 4,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "ablacja laserowa żylaków",
+        "volume": 480,
+        "start": 24,
+        "current": 2,
+        "target": 10,
+        "change": 0,
+        "url": "/zabiegi/ablacja-laserowa",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dopplerinstytut",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dr paluch warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 3,
+        "target": 0,
+        "change": -1,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top3",
+        "trend": "down"
+      },
+      {
+        "phrase": "łukasz paluch",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dr łukasz paluch",
+        "volume": 0,
+        "start": 3,
+        "current": 4,
+        "target": 0,
+        "change": -1,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "down"
+      },
+      {
+        "phrase": "instytut doppler warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doppler",
+        "volume": 0,
+        "start": 8,
+        "current": 8,
+        "target": 0,
+        "change": 0,
+        "url": "/zabiegi/usg-doppler",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "skleroterapia warszawa",
+        "volume": 880,
+        "start": 13,
+        "current": 4,
+        "target": 8,
+        "change": 4,
+        "url": "/zabiegi/skleroterapia",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "conrada 24 warszawa",
+        "volume": 0,
+        "start": 2,
+        "current": 3,
+        "target": 0,
+        "change": -1,
+        "url": "/kontakt",
+        "bucket": "top10",
+        "trend": "down"
+      },
+      {
+        "phrase": "doppler warszawa",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "flebolog warszawa paluch",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "flebologia warszawa",
+        "volume": 0,
+        "start": 5,
+        "current": 5,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut doplera",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "joanna podzielna nowak gdynia",
+        "volume": 0,
+        "start": 4,
+        "current": 4,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/JoannaPodzielnaNowakWisniewska",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "lukasz paluch",
+        "volume": 0,
+        "start": 4,
+        "current": 4,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "paluch flebolog warszawa",
+        "volume": 0,
+        "start": 3,
+        "current": 4,
+        "target": 0,
+        "change": -1,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "down"
+      },
+      {
+        "phrase": "dr łukasz paluch wiek",
+        "volume": 0,
+        "start": 1,
+        "current": 1,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "instytut flebologii warszawa",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "oleg nowak",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/OlegNowak",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "andrzej hasiec",
+        "volume": 0,
+        "start": 2,
+        "current": 2,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/AndrzejHasiec",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doktor paluch",
+        "volume": 0,
+        "start": 5,
+        "current": 5,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "doktor paluch flebolog",
+        "volume": 0,
+        "start": 4,
+        "current": 4,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top10",
+        "trend": "flat"
+      },
+      {
+        "phrase": "dr hab. łukasz paluch",
+        "volume": 0,
+        "start": 3,
+        "current": 3,
+        "target": 0,
+        "change": 0,
+        "url": "/o-nas/LukaszPaluch",
+        "bucket": "top3",
+        "trend": "flat"
+      },
+      {
+        "phrase": "embolizacja żylaków przymacicza",
+        "volume": 320,
+        "start": 18,
+        "current": 14,
+        "target": 10,
+        "change": 4,
+        "url": "/embolizacja",
+        "bucket": "11-20",
+        "trend": "up"
+      },
+      {
+        "phrase": "embolizacja warszawa",
+        "volume": 210,
+        "start": 22,
+        "current": 16,
+        "target": 10,
+        "change": 6,
+        "url": "/embolizacja",
+        "bucket": "11-20",
+        "trend": "up"
+      },
+      {
+        "phrase": "żylaki warszawa",
+        "volume": 2400,
+        "start": 11,
+        "current": 9,
+        "target": 5,
+        "change": 2,
+        "url": "/zylaki",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "usg doppler żył warszawa",
+        "volume": 720,
+        "start": 8,
+        "current": 5,
+        "target": 3,
+        "change": 3,
+        "url": "/usg-doppler",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "leczenie żylaków warszawa",
+        "volume": 1300,
+        "start": 14,
+        "current": 12,
+        "target": 8,
+        "change": 2,
+        "url": "/zylaki",
+        "bucket": "11-20",
+        "trend": "up"
+      },
+      {
+        "phrase": "pajączki na nogach leczenie",
+        "volume": 1900,
+        "start": 21,
+        "current": 23,
+        "target": 15,
+        "change": -2,
+        "url": "/pajakczki",
+        "bucket": "other",
+        "trend": "down"
+      },
+      {
+        "phrase": "chirurg naczyniowy warszawa",
+        "volume": 1000,
+        "start": 9,
+        "current": 7,
+        "target": 5,
+        "change": 2,
+        "url": "/",
+        "bucket": "top10",
+        "trend": "up"
+      },
+      {
+        "phrase": "skleroterapia piankowa",
+        "volume": 590,
+        "start": 6,
+        "current": 3,
+        "target": 3,
+        "change": 3,
+        "url": "/skleroterapia",
+        "bucket": "top3",
+        "trend": "up"
+      },
+      {
+        "phrase": "żylaki przymacicza objawy",
+        "volume": 390,
+        "start": 16,
+        "current": 12,
+        "target": 8,
+        "change": 4,
+        "url": "/embolizacja",
+        "bucket": "11-20",
+        "trend": "up"
+      }
+    ]
+  },
+  "progress": {
+    "intro": "Pokazujemy, o ile wyniki poprawiły się od pierwszego miesiąca współpracy — bez sztywnych celów do „zaliczenia”.",
+    "sinceLabel": "vs pierwszy miesiąc współpracy · Sierpień 2026",
+    "improvements": [
+      {
+        "label": "Ruch organiczny",
+        "startDisplay": "6 480",
+        "currentDisplay": "6 720",
+        "changeLabel": "+4%",
+        "direction": "up",
+        "detail": "więcej wartościowych wejść z Google"
+      },
+      {
+        "label": "Konwersje kontaktowe",
+        "startDisplay": "108",
+        "currentDisplay": "118",
+        "changeLabel": "+9%",
+        "direction": "up",
+        "detail": "CTA, telefon i formularze"
+      },
+      {
+        "label": "Współczynnik konwersji",
+        "startDisplay": "1,7%",
+        "currentDisplay": "1,8%",
+        "changeLabel": "+0,1 pp",
+        "direction": "up",
+        "detail": "skuteczność ruchu organicznego"
+      },
+      {
+        "label": "Frazy w TOP 3",
+        "startDisplay": "21",
+        "currentDisplay": "24",
+        "changeLabel": "+3",
+        "direction": "up",
+        "detail": "najmocniejsza widoczność"
+      },
+      {
+        "label": "Frazy w TOP 10",
+        "startDisplay": "81",
+        "currentDisplay": "86",
+        "changeLabel": "+5",
+        "direction": "up",
+        "detail": "monitorowany zestaw fraz"
+      },
+      {
+        "label": "Średnia pozycja (GSC)",
+        "startDisplay": "19,0",
+        "currentDisplay": "18,4",
+        "changeLabel": "-0,6",
+        "direction": "up",
+        "detail": "niższa wartość = lepiej"
+      }
+    ],
+    "directions": [
+      {
+        "label": "Widoczność kluczowych zabiegów",
+        "description": "Wzmacniamy strony zabiegów i schorzeń, zwłaszcza embolizację.",
+        "status": "progress",
+        "statusLabel": "W toku",
+        "signal": "Priorytet: strony blisko TOP 10 i treści eksperckie"
+      },
+      {
+        "label": "Jakość ruchu i zapytań o wizytę",
+        "description": "Więcej sensownych wejść i przejść do CTA, telefonu oraz formularza.",
+        "status": "progress",
+        "statusLabel": "W toku",
+        "signal": "Mierzymy efekt biznesowy, nie sam ruch"
+      },
+      {
+        "label": "Autorytet i treść",
+        "description": "Rozwijamy klaster tematyczny oraz publikacje wspierające domenę.",
+        "status": "stable",
+        "statusLabel": "Stały element",
+        "signal": "Link building i content w planie miesiąca 2"
+      }
+    ]
+  },
+  "work": {
+    "currentMonth": {
+      "label": "Sierpień 2026 · miesiąc 1",
+      "summary": "Miesiąc fundamentu: dostępy, audyt, mapa fraz, pierwsze optymalizacje i pakiet UX. KPI kierunkowe przedstawione bez gwarancji wyniku.",
+      "items": [
+        {
+          "title": "Dostępy i analityka",
+          "detail": "GSC, GA4/GTM, CMS — weryfikacja i konfiguracja pomiaru",
+          "status": "done"
+        },
+        {
+          "title": "Audyt SEO",
+          "detail": "Techniczny, treściowy i strukturalny przegląd Serwisu",
+          "status": "done"
+        },
+        {
+          "title": "Mapa słów kluczowych",
+          "detail": "Priorytety z naciskiem na embolizację i kluczowe zabiegi",
+          "status": "done"
+        },
+        {
+          "title": "KPI bazowe",
+          "detail": "Wartości startowe i propozycja KPI kierunkowych",
+          "status": "done"
+        },
+        {
+          "title": "Optymalizacja podstron",
+          "detail": "Pierwsze poprawki: embolizacja, żylaki, CTA",
+          "status": "done"
+        },
+        {
+          "title": "Pakiet UX/UI",
+          "detail": "Menu, typografia, kafelki CTA, spacing",
+          "status": "done"
+        },
+        {
+          "title": "Plan link buildingu",
+          "detail": "Rekomendacje publikacji na kolejne miesiące",
+          "status": "done"
+        },
+        {
+          "title": "Schema FAQ",
+          "detail": "Wdrożenie na wybranych stronach zabiegów",
+          "status": "in_progress"
+        }
+      ]
+    },
+    "history": [
+      {
+        "label": "Lipiec 2026 · przed startem",
+        "summary": "Okres przed umową — dane bazowe z narzędzi zewnętrznych, bez działań agencyjnych w tym panelu.",
+        "items": [
+          {
+            "title": "Baseline widoczności",
+            "detail": "Orientacyjnie DR 26, ~6,5 tys. ruchu, ~452 frazy organiczne",
+            "status": "done"
+          }
+        ]
+      }
+    ],
+    "nextMonth": {
+      "label": "Plan na wrzesień · miesiąc 2",
+      "items": [
+        {
+          "title": "Rozbudowa treści zabiegowych",
+          "detail": "Aktualizacja priorytetowych podstron i artykułów",
+          "status": "planned"
+        },
+        {
+          "title": "Klaster embolizacja",
+          "detail": "Start pierwszego klastra tematycznego",
+          "status": "planned"
+        },
+        {
+          "title": "Linkowanie wewnętrzne",
+          "detail": "Zabiegi ↔ blog ↔ kontakt",
+          "status": "planned"
+        },
+        {
+          "title": "Link building",
+          "detail": "Pierwsze publikacje i wartościowe domeny odsyłające",
+          "status": "planned"
+        },
+        {
+          "title": "Pomiar konwersji",
+          "detail": "Korekta CTA / telefon / formularz po audycie",
+          "status": "planned"
+        },
+        {
+          "title": "Analiza widoczności",
+          "detail": "Frazy 11–30 blisko TOP 10",
+          "status": "planned"
+        }
+      ]
+    }
+  }
+}

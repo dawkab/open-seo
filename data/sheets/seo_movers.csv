@@ -1,0 +1,7 @@
+kind,page,metric,changeLabel,detail
+gain,/embolizacja,Kliknięcia,+12%,420 kliknięć
+gain,/embolizacja-zylakow-przymacicza,Pozycja,+4,18 → 14
+gain,/kontakt,CTR,"+0,8 pp","5,7% → 6,5%"
+loss,/pajakczki,Kliknięcia,-4%,188 kliknięć
+loss,/hemoroidy,Pozycja,-2,16 → 18
+loss,/blog/objawy-niewydolnosci-zylnej,CTR,"-0,3 pp","4,1% → 3,8%"

@@ -1,0 +1,13 @@
+view,id,label,displayValue,startDisplay,changeLabel,direction,hint
+overview,organicTraffic,Ruch organiczny,6 720,6 480,+4%,up,
+overview,conversions,Konwersje kontaktowe,118,108,+9%,up,
+overview,conversionRate,Współczynnik konwersji,"1,8%","1,7%","+0,1 pp",up,
+overview,top10Keywords,Frazy w TOP 10,86,81,+5,up,
+conversions,,Konwersje łącznie,118,,+9%,up,vs poprzedni okres
+conversions,,Współczynnik konwersji,"1,8%",,"+0,1 pp",up,z ruchu organicznego
+conversions,,Formularze,32,,+14%,up,event: form_submit
+conversions,,Telefony,39,,+8%,up,event: phone_click
+seo,,Kliknięcia,4333,,-7%,down,vs poprzedni okres · GSC
+seo,,Wyświetlenia,221 914,,-5%,down,vs poprzedni okres · GSC
+seo,,CTR,"2,0%",,"-0,0 pp",down,GSC
+seo,,Średnia pozycja,"7,6",,"+0,3",down,niższa = lepiej · GSC

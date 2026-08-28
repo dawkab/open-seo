@@ -1,0 +1,26 @@
+bucket,periodLabel,summary,title,detail,status,previewText
+current,Sierpień 2026 · miesiąc 1,"Miesiąc fundamentu: dostępy, audyt, mapa fraz, pierwsze optymalizacje i pakiet UX. KPI kierunkowe przedstawione bez gwarancji wyniku.",Dostępy i analityka,"GSC, GA4/GTM, CMS — weryfikacja i konfiguracja pomiaru",done,
+current,,,Audyt SEO,"Techniczny, treściowy i strukturalny przegląd Serwisu",done,
+current,,,Mapa słów kluczowych,Priorytety z naciskiem na embolizację i kluczowe zabiegi,done,
+current,,,KPI bazowe,Wartości startowe i propozycja KPI kierunkowych,done,
+current,,,Optymalizacja podstron,"Pierwsze poprawki: embolizacja, żylaki, CTA",done,
+current,,,Pakiet UX/UI,"Menu, typografia, kafelki CTA, spacing",done,
+current,,,Plan link buildingu,Rekomendacje publikacji na kolejne miesiące,done,
+current,,,Schema FAQ,Wdrożenie na wybranych stronach zabiegów,in_progress,
+history,Lipiec 2026 · przed startem,"Okres przed umową — dane bazowe z narzędzi zewnętrznych, bez działań agencyjnych w tym panelu.",Baseline widoczności,"Orientacyjnie DR 26, ~6,5 tys. ruchu, ~452 frazy organiczne",done,
+next,Plan na wrzesień · miesiąc 2,,Rozbudowa treści zabiegowych,Aktualizacja priorytetowych podstron i artykułów,planned,
+next,,,Klaster embolizacja,Start pierwszego klastra tematycznego,planned,
+next,,,Linkowanie wewnętrzne,Zabiegi ↔ blog ↔ kontakt,planned,
+next,,,Link building,Pierwsze publikacje i wartościowe domeny odsyłające,planned,
+next,,,Pomiar konwersji,Korekta CTA / telefon / formularz po audycie,planned,
+next,,,Analiza widoczności,Frazy 11–30 blisko TOP 10,planned,
+preview_done,,,,,,"Uzyskanie i weryfikacja dostępów: Google Search Console, GA4/GTM, CMS"
+preview_done,,,,,,"Audyt techniczny, treściowy i strukturalny Serwisu + przegląd danych w GSC/GA4"
+preview_done,,,,,,Mapa słów kluczowych i priorytetów (nacisk: embolizacja oraz kluczowe zabiegi)
+preview_done,,,,,,"Wartości bazowe i propozycja KPI kierunkowych (ocena kierunku, bez gwarancji wyniku)"
+preview_done,,,,,,"Pierwsze optymalizacje priorytetowych podstron zabiegowych (m.in. embolizacja, żylaki)"
+preview_done,,,,,,"Pakiet drobnych usprawnień wizualnych i funkcjonalnych: menu, typografia, kafelki CTA, spacing"
+preview_plan,,,,,,Rozbudowa lub aktualizacja priorytetowych podstron zabiegowych i artykułów
+preview_plan,,,,,,Start pierwszego klastra tematycznego wokół embolizacji
+preview_plan,,,,,,Kolejna runda linkowania wewnętrznego (zabiegi ↔ blog ↔ kontakt)
+preview_plan,,,,,,Rozpoczęcie pozyskiwania publikacji i wartościowych linków zewnętrznych

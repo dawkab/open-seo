@@ -1,0 +1,60 @@
+phrase,volume,start,current,target,change,url,bucket,trend
+doppler instytut,,2,2,,0,/,top3,flat
+instytut dopplera,,2,2,,0,/,top3,flat
+instytut doppler,,1,1,,0,/,top3,flat
+doppler instytut warszawa,,2,2,,0,/cennik,top3,flat
+łukasz paluch flebolog,,3,3,,0,/o-nas/LukaszPaluch,top10,flat
+judyta samul-jastrzębska,,2,2,,0,/o-nas/JudytaSamulJastrzebska,top3,flat
+dr paluch flebolog,,5,6,,-1,/o-nas/LukaszPaluch,top10,down
+warszawski instytut naczyniowy,,2,2,,0,/,top3,flat
+instytut flebologii,,5,3,,2,/,top10,up
+doppler warszawski instytut naczyniowy,,2,2,,0,/,top3,flat
+dr paluch,,5,5,,0,/o-nas/LukaszPaluch,top10,flat
+instytut flebologii dr paluch,,1,1,,0,/o-nas/LukaszPaluch,top3,flat
+doppler instytut cennik,,1,1,,0,/cennik,top3,flat
+doppler żył kończyn dolnych cena,,6,5,,1,/cennik,top10,up
+doppler instytut opinie,,4,4,,0,/,top10,flat
+instytut dopplera warszawa,,2,2,,0,/,top3,flat
+zapalenie tkanek miękkich,,2,2,,0,/leczone-schorzenia/zapalenie-tkanek-miekkich,top3,flat
+joanna podzielna nowak,,3,3,,0,/o-nas/JoannaPodzielnaNowakWisniewska,top10,flat
+karboksyterapia,,7,8,,-1,/zabiegi/karboksyterapia,top10,down
+żylaki przymacicza,,2,2,,0,/leczone-schorzenia/zylaki-przymacicza,top3,flat
+damian łasocha,,2,2,,0,/o-nas/DamianLasocha,top3,flat
+dopler instytut,,2,2,,0,/,top3,flat
+flebolog warszawa,1600,19,8,10,0,/,top10,flat
+doppler miednicy mniejszej,,5,5,,0,/zabiegi/usg-doppler,top10,flat
+cellulitis,,5,5,,0,/leczone-schorzenia/zapalenie-tkanek-miekkich-cellulitis,top10,flat
+doppler institute,,4,1,,3,/,top3,up
+paluch flebolog,,4,4,,0,/o-nas/LukaszPaluch,top10,flat
+ablacja laserowa żylaków,480,24,2,10,0,/zabiegi/ablacja-laserowa,top3,flat
+dopplerinstytut,,1,1,,0,/,top3,flat
+dr paluch warszawa,,2,3,,-1,/o-nas/LukaszPaluch,top3,down
+łukasz paluch,,3,3,,0,/o-nas/LukaszPaluch,top10,flat
+dr łukasz paluch,,3,4,,-1,/o-nas/LukaszPaluch,top10,down
+instytut doppler warszawa,,2,2,,0,/,top3,flat
+doppler,,8,8,,0,/zabiegi/usg-doppler,top10,flat
+skleroterapia warszawa,880,13,4,8,4,/zabiegi/skleroterapia,top10,up
+conrada 24 warszawa,,2,3,,-1,/kontakt,top10,down
+doppler warszawa,,3,3,,0,/,top10,flat
+flebolog warszawa paluch,,3,3,,0,/o-nas/LukaszPaluch,top10,flat
+flebologia warszawa,,5,5,,0,/,top10,flat
+instytut doplera,,2,2,,0,/,top3,flat
+joanna podzielna nowak gdynia,,4,4,,0,/o-nas/JoannaPodzielnaNowakWisniewska,top10,flat
+lukasz paluch,,4,4,,0,/o-nas/LukaszPaluch,top10,flat
+paluch flebolog warszawa,,3,4,,-1,/o-nas/LukaszPaluch,top10,down
+dr łukasz paluch wiek,,1,1,,0,/o-nas/LukaszPaluch,top3,flat
+instytut flebologii warszawa,,3,3,,0,/,top10,flat
+oleg nowak,,2,2,,0,/o-nas/OlegNowak,top3,flat
+andrzej hasiec,,2,2,,0,/o-nas/AndrzejHasiec,top3,flat
+doktor paluch,,5,5,,0,/o-nas/LukaszPaluch,top10,flat
+doktor paluch flebolog,,4,4,,0,/o-nas/LukaszPaluch,top10,flat
+dr hab. łukasz paluch,,3,3,,0,/o-nas/LukaszPaluch,top3,flat
+embolizacja żylaków przymacicza,320,18,14,10,4,/embolizacja,11-20,up
+embolizacja warszawa,210,22,16,10,6,/embolizacja,11-20,up
+żylaki warszawa,2400,11,9,5,2,/zylaki,top10,up
+usg doppler żył warszawa,720,8,5,3,3,/usg-doppler,top10,up
+leczenie żylaków warszawa,1300,14,12,8,2,/zylaki,11-20,up
+pajączki na nogach leczenie,1900,21,23,15,-2,/pajakczki,other,down
+chirurg naczyniowy warszawa,1000,9,7,5,2,/,top10,up
+skleroterapia piankowa,590,6,3,3,3,/skleroterapia,top3,up
+żylaki przymacicza objawy,390,16,12,8,4,/embolizacja,11-20,up

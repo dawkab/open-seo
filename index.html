@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel SEO klienta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+  <script src="config.js?v=6" defer></script>
+  <script src="date-filter.js?v=8" defer></script>
+  <script src="table-sort.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Nawigacja panelu">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <strong>SEO Panel</strong>
+          <span>panel klienta</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="nav-item is-active" href="#przeglad" data-view="overview" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+          Przegląd
+        </a>
+        <a class="nav-item" href="#konwersje" data-view="conversions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M4 12h4m8.5-6.5 2-2m0 13 2 2M12 4v2m0 12v2"/></svg>
+          Konwersje
+        </a>
+        <a class="nav-item" href="#wyniki-seo" data-view="seo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m8 14 3-4 3 2 4-6"/></svg>
+          Wyniki SEO
+        </a>
+        <a class="nav-item" href="#slowa-kluczowe" data-view="keywords">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+          Słowa kluczowe
+        </a>
+        <a class="nav-item" href="#postep" data-view="progress">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>
+          Postęp współpracy
+        </a>
+        <a class="nav-item" href="#prace" data-view="work">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+          Wykonane prace
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="client-dot" aria-hidden="true"></span>
+        <div>
+          <strong id="sidebar-client-name">—</strong>
+          <span>konto klienta</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="page-header shared-header">
+        <div class="page-header-copy">
+          <p class="eyebrow" id="page-eyebrow">Panel wyników</p>
+          <h1 id="client-name">—</h1>
+          <p class="page-meta">
+            <span id="client-domain">—</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span id="report-period">—</span>
+          </p>
+        </div>
+        <div class="page-header-actions">
+          <span class="status-pill" id="cooperation-status">—</span>
+          <span class="data-source-badge" id="data-source-badge">Dane z arkusza</span>
+        </div>
+      </header>
+
+      <div class="date-filter-bar" id="date-filter-bar" aria-label="Filtr okresu"></div>
+
+      <main class="main" id="view-root" aria-live="polite"></main>
+    </div>
+  </div>
+</body>
+</html>
