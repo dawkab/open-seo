@@ -11,6 +11,14 @@ import {
   usageCategoryLabel,
   type DataforseoUsageCategory,
 } from "@/shared/dataforseo-usage";
+import {
+  SeoFilterBar,
+  SeoFilterControl,
+  SeoMetric,
+  SeoMetricGrid,
+  SeoPanel,
+  SeoReportHeader,
+} from "@/client/components/seo-ui";
 import { DataforseoUsageChart } from "@/client/features/dataforseo-usage/DataforseoUsageChart";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -82,32 +90,29 @@ export function DataforseoUsagePage() {
   const hasProjectFilter = (projectsQuery.data?.length ?? 0) > 0;
 
   return (
-    <div className="h-full overflow-auto bg-base-100 px-4 py-8 pb-24 md:px-6 md:py-12 md:pb-8">
-      <div className="mx-auto max-w-5xl space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight">
-            DataForSEO Usage
-          </h1>
-          <p className="mt-1 text-sm text-base-content/60">
-            Actual DataForSEO request costs for this self-hosted instance.
-            Balance is cached for 5 minutes.
-          </p>
-        </div>
+    <div className="h-full overflow-auto bg-base-200 px-4 py-3 pb-24 md:px-5 md:py-4 md:pb-8">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3">
+        <SeoReportHeader
+          title="DataForSEO Usage"
+          description="Actual DataForSEO request costs for this self-hosted instance. Balance is cached for 5 minutes."
+        />
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <KpiCard
-            label="Balance"
-            value={
-              summary?.balanceAvailable ? formatUsd(summary.balanceUsd) : "—"
-            }
-          />
-          <KpiCard label="Today" value={formatUsd(summary?.todayUsd)} />
-          <KpiCard
-            label="Last 7 days"
-            value={formatUsd(summary?.last7DaysUsd)}
-          />
-          <KpiCard label="This month" value={formatUsd(summary?.monthUsd)} />
-        </div>
+        <SeoPanel>
+          <SeoMetricGrid>
+            <SeoMetric
+              label="Balance"
+              value={
+                summary?.balanceAvailable ? formatUsd(summary.balanceUsd) : "—"
+              }
+            />
+            <SeoMetric label="Today" value={formatUsd(summary?.todayUsd)} />
+            <SeoMetric
+              label="Last 7 days"
+              value={formatUsd(summary?.last7DaysUsd)}
+            />
+            <SeoMetric label="This month" value={formatUsd(summary?.monthUsd)} />
+          </SeoMetricGrid>
+        </SeoPanel>
 
         <DataforseoUsageChart
           daily={summary?.daily ?? []}
@@ -115,7 +120,7 @@ export function DataforseoUsagePage() {
         />
 
         {summary?.byCategory.length ? (
-          <div className="rounded-lg border border-base-300 bg-base-100 p-4 space-y-3">
+          <div className="rounded border border-base-300 bg-base-100 p-3 space-y-3">
             <div className="flex items-baseline justify-between gap-4">
               <span className="font-semibold">By API</span>
               <span className="text-xs text-base-content/50">Last 30 days</span>
@@ -151,69 +156,69 @@ export function DataforseoUsagePage() {
           </div>
         ) : null}
 
-        <div className="rounded-lg border border-base-300 bg-base-100 p-4 space-y-4">
-          <div className="flex flex-wrap items-end gap-3">
-            <label className="form-control">
-              <span className="label-text text-xs text-base-content/50">
-                From
-              </span>
-              <input
-                type="date"
-                className="input input-sm input-bordered"
-                value={from}
-                onChange={(event) => setFrom(event.target.value)}
-              />
-            </label>
-            <label className="form-control">
-              <span className="label-text text-xs text-base-content/50">
-                To
-              </span>
-              <input
-                type="date"
-                className="input input-sm input-bordered"
-                value={to}
-                onChange={(event) => setTo(event.target.value)}
-              />
-            </label>
-            <label className="form-control">
-              <span className="label-text text-xs text-base-content/50">
-                Category
-              </span>
-              <select
-                className="select select-sm select-bordered"
-                value={category}
-                onChange={(event) =>
-                  setCategory(parseUsageCategoryFilter(event.target.value))
-                }
-              >
-                <option value="">All</option>
-                {DATAFORSEO_USAGE_CATEGORIES.map((value) => (
-                  <option key={value} value={value}>
-                    {usageCategoryLabel(value)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            {hasProjectFilter ? (
-              <label className="form-control">
-                <span className="label-text text-xs text-base-content/50">
-                  Project
-                </span>
+        <SeoPanel>
+          <SeoFilterBar className="mb-3">
+            <SeoFilterControl>
+              <label className="flex items-center gap-1.5">
+                <span className="text-base-content/50">From</span>
+                <input
+                  type="date"
+                  className="bg-transparent"
+                  value={from}
+                  onChange={(event) => setFrom(event.target.value)}
+                />
+              </label>
+            </SeoFilterControl>
+            <SeoFilterControl>
+              <label className="flex items-center gap-1.5">
+                <span className="text-base-content/50">To</span>
+                <input
+                  type="date"
+                  className="bg-transparent"
+                  value={to}
+                  onChange={(event) => setTo(event.target.value)}
+                />
+              </label>
+            </SeoFilterControl>
+            <SeoFilterControl>
+              <label className="flex items-center gap-1.5">
+                <span className="text-base-content/50">Category</span>
                 <select
-                  className="select select-sm select-bordered"
-                  value={projectId}
-                  onChange={(event) => setProjectId(event.target.value)}
+                  className="bg-transparent"
+                  value={category}
+                  onChange={(event) =>
+                    setCategory(parseUsageCategoryFilter(event.target.value))
+                  }
                 >
                   <option value="">All</option>
-                  {(projectsQuery.data ?? []).map((project) => (
-                    <option key={project.id} value={project.id}>
-                      {project.name}
+                  {DATAFORSEO_USAGE_CATEGORIES.map((value) => (
+                    <option key={value} value={value}>
+                      {usageCategoryLabel(value)}
                     </option>
                   ))}
                 </select>
               </label>
+            </SeoFilterControl>
+            {hasProjectFilter ? (
+              <SeoFilterControl>
+                <label className="flex items-center gap-1.5">
+                  <span className="text-base-content/50">Project</span>
+                  <select
+                    className="bg-transparent"
+                    value={projectId}
+                    onChange={(event) => setProjectId(event.target.value)}
+                  >
+                    <option value="">All</option>
+                    {(projectsQuery.data ?? []).map((project) => (
+                      <option key={project.id} value={project.id}>
+                        {project.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </SeoFilterControl>
             ) : null}
-          </div>
+          </SeoFilterBar>
 
           <div className="overflow-x-auto">
             <table className="table table-sm">
@@ -265,17 +270,8 @@ export function DataforseoUsagePage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </SeoPanel>
       </div>
-    </div>
-  );
-}
-
-function KpiCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-lg border border-base-300 bg-base-100 p-4">
-      <div className="text-xs text-base-content/50">{label}</div>
-      <div className="mt-1 text-2xl font-semibold tabular-nums">{value}</div>
     </div>
   );
 }

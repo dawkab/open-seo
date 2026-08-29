@@ -17,14 +17,99 @@ import type { ProjectSummary } from "./types";
 // Below this many projects the plain list is faster to scan than a search box.
 const SEARCH_THRESHOLD = 8;
 
+function ProjectSwitcherTrigger({
+  isTopbar,
+  open,
+  activeProject,
+  triggerRef,
+  onToggle,
+  onTriggerKeyDown,
+  onSettingsClick,
+}: {
+  isTopbar: boolean;
+  open: boolean;
+  activeProject: ProjectSummary | null;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  onToggle: () => void;
+  onTriggerKeyDown: (event: React.KeyboardEvent) => void;
+  onSettingsClick: () => void;
+}) {
+  return (
+    <div
+      className={
+        isTopbar
+          ? "flex h-7 items-stretch rounded border border-white/20 bg-white/10"
+          : "flex items-stretch rounded border border-base-300 bg-base-100"
+      }
+    >
+      <button
+        ref={triggerRef}
+        type="button"
+        aria-label="Switch project"
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        onClick={onToggle}
+        onKeyDown={onTriggerKeyDown}
+        className={
+          isTopbar
+            ? "flex min-w-0 flex-1 items-center justify-between gap-1.5 rounded-l px-2 text-left hover:bg-white/10"
+            : "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-l px-2.5 py-1.5 text-left hover:bg-base-200"
+        }
+      >
+        <span className="flex min-w-0 flex-col">
+          <span
+            className={
+              isTopbar
+                ? "truncate text-[12px] font-medium text-white"
+                : "truncate text-[13px] font-medium text-base-content"
+            }
+          >
+            {activeProject?.name ?? "Select project"}
+          </span>
+          {!isTopbar && activeProject?.domain ? (
+            <span className="truncate text-[11px] font-normal text-base-content/50">
+              {activeProject.domain}
+            </span>
+          ) : null}
+        </span>
+        <ChevronsUpDown
+          className={
+            isTopbar
+              ? "size-3 shrink-0 text-white/50"
+              : "size-3.5 shrink-0 text-base-content/40"
+          }
+        />
+      </button>
+      {activeProject ? (
+        <Link
+          to="/p/$projectId/settings"
+          params={{ projectId: activeProject.id }}
+          aria-label="Project settings"
+          title="Project settings"
+          onClick={onSettingsClick}
+          className={
+            isTopbar
+              ? "flex shrink-0 items-center justify-center rounded-r border-l border-white/20 px-1.5 text-white/70 hover:bg-white/10 hover:text-white"
+              : "flex shrink-0 items-center justify-center rounded-r border-l border-base-300 px-2 text-base-content/60 hover:bg-base-200 hover:text-base-content"
+          }
+        >
+          <Settings className="size-3.5" />
+        </Link>
+      ) : null}
+    </div>
+  );
+}
+
 export function ProjectSwitcher({
   activeProjectId,
   onCloseDrawer,
+  variant = "default",
 }: {
   activeProjectId: string | null;
   // Mobile sidebar passes this so switching / navigating away also closes the
   // drawer overlay.
   onCloseDrawer?: () => void;
+  variant?: "default" | "topbar";
 }) {
   // Matches are read off router.state at click time; subscribing via
   // useMatches() would re-render the whole sidebar on every route change for
@@ -207,6 +292,8 @@ export function ProjectSwitcher({
     highlighted?.scrollIntoView({ block: "nearest" });
   }, [highlightIndex]);
 
+  const isTopbar = variant === "topbar";
+
   return (
     <div
       ref={rootRef}
@@ -218,48 +305,21 @@ export function ProjectSwitcher({
       // trigger still has focus).
       className="relative w-full"
     >
-      <div className="flex items-stretch rounded-lg border border-base-300 bg-base-100">
-        <button
-          ref={triggerRef}
-          type="button"
-          aria-label="Switch project"
-          aria-expanded={open}
-          aria-haspopup="listbox"
-          onClick={() => (open ? closePanel() : openPanel())}
-          onKeyDown={handleTriggerKeyDown}
-          className="flex min-w-0 flex-1 items-center justify-between gap-2 rounded-l-lg px-3 py-1.5 text-left transition-colors hover:bg-base-200"
-        >
-          <span className="flex min-w-0 flex-col">
-            <span className="truncate text-sm font-medium text-base-content">
-              {activeProject?.name ?? "Select project"}
-            </span>
-            {activeProject?.domain ? (
-              <span className="truncate text-xs font-normal text-base-content/50">
-                {activeProject.domain}
-              </span>
-            ) : null}
-          </span>
-          <ChevronsUpDown className="size-3.5 shrink-0 text-base-content/40" />
-        </button>
-        {activeProject ? (
-          <Link
-            to="/p/$projectId/settings"
-            params={{ projectId: activeProject.id }}
-            aria-label="Project settings"
-            title="Project settings"
-            onClick={() => {
-              closePanel();
-              onCloseDrawer?.();
-            }}
-            className="flex shrink-0 items-center justify-center rounded-r-lg border-l border-base-300 px-2.5 text-base-content/60 transition-colors hover:bg-base-200 hover:text-base-content"
-          >
-            <Settings className="size-4" />
-          </Link>
-        ) : null}
-      </div>
+      <ProjectSwitcherTrigger
+        isTopbar={isTopbar}
+        open={open}
+        activeProject={activeProject}
+        triggerRef={triggerRef}
+        onToggle={() => (open ? closePanel() : openPanel())}
+        onTriggerKeyDown={handleTriggerKeyDown}
+        onSettingsClick={() => {
+          closePanel();
+          onCloseDrawer?.();
+        }}
+      />
 
       {open ? (
-        <div className="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-box border border-base-300 bg-base-100 shadow-lg">
+        <div className="absolute left-0 top-full z-30 mt-1 min-w-64 overflow-hidden rounded border border-base-300 bg-base-100 shadow-md">
           {showSearch ? (
             <div className="border-b border-base-300 p-2">
               <label className="input input-sm w-full">

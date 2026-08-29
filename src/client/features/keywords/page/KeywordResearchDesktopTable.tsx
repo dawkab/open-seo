@@ -5,11 +5,11 @@ import {
   type RowSelectionState,
 } from "@tanstack/react-table";
 import {
-  AppDataTable,
   makeSelectionColumn,
   useAppTable,
   useSelectionAnchor,
 } from "@/client/components/table/AppDataTable";
+import { SeoDataTable } from "@/client/components/seo-ui";
 import {
   IntentBadge,
   SortHeader,
@@ -198,7 +198,7 @@ export function KeywordResearchDesktopTable({
           resetFilters={resetFilters}
         />
       ) : (
-        <AppDataTable
+        <SeoDataTable
           table={table}
           className="table table-xs min-w-max md:w-full"
           wrapperClassName="h-full overflow-auto"

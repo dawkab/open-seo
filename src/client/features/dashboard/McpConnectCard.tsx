@@ -41,9 +41,9 @@ export function McpConnectCard({
   const connected = activation.mcp.authorizedAt !== null;
 
   return (
-    <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <h2 className="text-base font-semibold leading-tight">
+    <div className="overflow-hidden rounded border border-base-300 bg-base-100">
+      <div className="flex items-center justify-between gap-3 px-3 py-2">
+        <h2 className="text-[13px] font-semibold leading-tight">
           Connect your AI agent
         </h2>
         <div className="flex items-center gap-2">
@@ -65,7 +65,7 @@ export function McpConnectCard({
           </button>
         </div>
       </div>
-      <div className="space-y-3 border-t border-base-300 p-5">
+      <div className="space-y-3 border-t border-base-300 p-3">
         {connected ? (
           <>
             <p className="text-sm text-base-content/70">

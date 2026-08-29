@@ -138,8 +138,8 @@ function OnboardingChecklist({
   };
 
   return (
-    <div className="rounded-xl border border-primary/25 bg-primary/5 shadow-sm">
-      <div className="flex items-center justify-between gap-4 px-5 pt-4">
+    <div className="rounded border border-primary/25 bg-primary/5">
+      <div className="flex items-center justify-between gap-4 px-3 pt-3">
         <p className="text-xs font-medium uppercase tracking-wide text-primary">
           Onboarding checklist
         </p>
@@ -302,9 +302,9 @@ export function DashboardPage({ projectId }: { projectId: string }) {
   const ga4Connected = activation.ga4.connected;
 
   return (
-    <div className="px-4 py-4 pb-24 md:px-6 md:py-6 md:pb-8">
-      <div className="mx-auto flex max-w-5xl flex-col gap-5">
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+    <div className="px-4 py-3 pb-24 md:px-5 md:py-4 md:pb-8">
+      <div className="mx-auto flex max-w-5xl flex-col gap-3">
+        <h1 className="text-lg font-semibold">Dashboard</h1>
 
         <WorkspaceMergeBanner />
 
@@ -312,7 +312,7 @@ export function DashboardPage({ projectId }: { projectId: string }) {
 
         {/* Every card is half width on large screens (only the checklist spans).
           Cards with data render before setup pitches and empty states. */}
-        <div className="grid items-start gap-5 lg:grid-cols-2">
+        <div className="grid items-start gap-3 lg:grid-cols-2">
           {[
             // Array order is the within-bucket order after the data-first sort:
             // the MCP pitch leads the setup cards.

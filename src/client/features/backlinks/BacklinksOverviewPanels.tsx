@@ -109,17 +109,17 @@ function SummaryStatsGrid({
 
   return (
     <div className={cardClassName}>
-      <div className="card-body p-4 xl:h-full">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-5 xl:gap-y-6">
+      <div className="card-body p-3 xl:h-full">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-3 xl:gap-y-4">
           {summaryStats.map((item) => (
             <div key={item.label}>
-              <div className="text-xs uppercase tracking-wide text-base-content/55">
+              <div className="text-[11px] uppercase tracking-wide text-base-content/55">
                 <HeaderHelpLabel
                   label={item.label}
                   helpText={item.description}
                 />
               </div>
-              <p className="text-2xl font-semibold">{item.value}</p>
+              <p className="text-xl font-semibold tabular-nums">{item.value}</p>
             </div>
           ))}
         </div>

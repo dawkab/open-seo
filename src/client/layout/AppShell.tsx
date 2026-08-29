@@ -9,6 +9,7 @@ import {
 } from "@/client/layout/AppShellParts";
 import { GscReEngagementModal } from "@/client/features/gsc/GscReEngagementModal";
 import { Sidebar } from "@/client/components/Sidebar";
+import { AppTopBar } from "@/client/layout/AppTopBar";
 import { BILLING_ROUTE } from "@/shared/billing";
 import { getSeoApiKeyStatus } from "@/serverFunctions/config";
 import { getProjects } from "@/serverFunctions/projects";
@@ -115,21 +116,21 @@ export function AuthenticatedAppLayout({
   }, [shouldShowMissingSeoApiKeyModal]);
 
   return (
-    <div className="flex h-[100dvh] bg-base-200">
-      <div className="hidden shrink-0 md:block">
-        <Sidebar projectId={sidebarProjectId} />
-      </div>
+    <div className="seo-app-shell flex h-[100dvh] flex-col bg-base-200">
+      <AppTopBar projectId={sidebarProjectId} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
-        <MobileTopBar
-          drawerOpen={drawerOpen}
-          onOpenDrawer={() => setDrawerOpen(true)}
-        />
+      <div className="flex min-h-0 flex-1">
+        <div className="hidden shrink-0 md:block">
+          <Sidebar projectId={sidebarProjectId} />
+        </div>
 
-        {/* PostHog-style cutout: the main content sits on a raised panel with a
-            thin strip of the sidebar background above it and a hairline border. */}
-        <div className="flex min-h-0 flex-1 flex-col md:pt-2">
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-base-100 md:rounded-tl-lg md:border-l md:border-t md:border-base-300">
+        <div className="flex min-w-0 flex-1 flex-col border-base-300 md:border-l">
+          <MobileTopBar
+            drawerOpen={drawerOpen}
+            onOpenDrawer={() => setDrawerOpen(true)}
+          />
+
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-base-100">
             <SeoApiStatusBanners
               shouldShowSeoApiWarning={shouldShowSeoApiWarning}
               seoApiKeyStatusError={seoApiKeyStatusError}

@@ -120,7 +120,7 @@ function SelectionCheckbox<TData>({
 
 export function AppDataTable<TData>({
   table,
-  className = "table table-sm",
+  className = "table table-xs",
   wrapperClassName = "overflow-x-auto",
   empty,
   isLoading,

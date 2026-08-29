@@ -1,5 +1,5 @@
 // Shared building blocks for the dashboard cards. Same visual language as
-// the GSC IntegrationCard (rounded-xl, shadow-sm, header row + divider) so
+// the GSC IntegrationCard (compact panel, header row + divider) so
 // the embedded SearchConsoleConnectionCard doesn't read as a different
 // design system.
 export function CardShell({
@@ -14,12 +14,12 @@ export function CardShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
-      <div className="flex items-center justify-between gap-4 px-5 py-4">
-        <h2 className="text-base font-semibold leading-tight">{title}</h2>
+    <div className="overflow-hidden rounded border border-base-300 bg-base-100">
+      <div className="flex items-center justify-between gap-3 px-3 py-2">
+        <h2 className="text-[13px] font-semibold leading-tight">{title}</h2>
         {action}
       </div>
-      <div className="border-t border-base-300 p-5">
+      <div className="border-t border-base-300 p-3">
         {children}
         {stamp ? (
           <p className="mt-4 text-[11px] text-base-content/45">{stamp}</p>
@@ -62,7 +62,7 @@ export function Stat({
       <p className="text-xs uppercase tracking-wide text-base-content/60">
         {label}
       </p>
-      <p className={`text-2xl font-semibold tabular-nums ${toneClass}`}>
+      <p className={`text-xl font-semibold tabular-nums ${toneClass}`}>
         {value}
       </p>
       {sub}
@@ -89,7 +89,7 @@ export function PercentDelta({
   );
 }
 
-export const moreDetailsClass = "btn btn-ghost btn-xs";
+export const moreDetailsClass = "btn btn-ghost btn-xs more-details-link";
 
 export function newLost(value: number | null): string {
   return value === null ? "—" : String(value);
