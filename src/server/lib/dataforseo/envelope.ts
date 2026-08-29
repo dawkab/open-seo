@@ -11,6 +11,7 @@ import type { DataforseoErrorClassifier } from "@/server/lib/dataforseo/core";
 export type DataforseoApiCallCost = {
   path: string[];
   costUsd: number;
+  resultCount?: number | null;
 };
 
 export type DataforseoApiResponse<T> = {
@@ -73,6 +74,7 @@ function tryBuildTaskBilling(task: unknown): DataforseoApiCallCost | null {
   return {
     path: parsed.data.path,
     costUsd: parsed.data.cost,
+    resultCount: parsed.data.result_count ?? null,
   };
 }
 

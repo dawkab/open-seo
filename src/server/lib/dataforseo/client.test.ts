@@ -14,13 +14,19 @@ interface TrackCallArg {
   properties?: { balanceFeatureId: string };
 }
 
-const { checkMock, trackMock, getOrCreateMock, isHostedServerAuthModeMock } =
-  vi.hoisted(() => ({
-    checkMock: vi.fn(),
-    trackMock: vi.fn<(arg: TrackCallArg) => void>(),
-    getOrCreateMock: vi.fn(),
-    isHostedServerAuthModeMock: vi.fn(),
-  }));
+const {
+  checkMock,
+  trackMock,
+  getOrCreateMock,
+  isHostedServerAuthModeMock,
+  logSelfHostMock,
+} = vi.hoisted(() => ({
+  checkMock: vi.fn(),
+  trackMock: vi.fn<(arg: TrackCallArg) => void>(),
+  getOrCreateMock: vi.fn(),
+  isHostedServerAuthModeMock: vi.fn(),
+  logSelfHostMock: vi.fn(),
+}));
 
 vi.mock("cloudflare:workers", () => ({
   waitUntil: vi.fn(),
@@ -47,6 +53,10 @@ vi.mock("@/server/billing/subscription", async (importOriginal) => {
 
 vi.mock("@/server/lib/runtime-env", () => ({
   isHostedServerAuthMode: isHostedServerAuthModeMock,
+}));
+
+vi.mock("@/server/lib/dataforseo/self-host-usage", () => ({
+  logSelfHostDataforseoUsage: logSelfHostMock,
 }));
 
 vi.mock("@/server/lib/posthog", () => ({
@@ -137,6 +147,7 @@ function mockDataforseoResult(costUsd: number) {
 describe("meterDataforseoCall with split balances", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    logSelfHostMock.mockResolvedValue(undefined);
   });
 
   it("skips billing in non-hosted mode", async () => {
@@ -149,6 +160,53 @@ describe("meterDataforseoCall with split balances", () => {
     expect(result).toEqual({ rank: 42 });
     expect(checkMock).not.toHaveBeenCalled();
     expect(trackMock).not.toHaveBeenCalled();
+    expect(logSelfHostMock).toHaveBeenCalledTimes(1);
+    expect(logSelfHostMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        customer: billingCustomer,
+        billing: { costUsd: 0.05, path: ["backlinks", "summary"] },
+        status: "ok",
+        input: backlinksInput,
+      }),
+    );
+  });
+
+  it("logs charged task errors in non-hosted mode before rethrowing", async () => {
+    isHostedServerAuthModeMock.mockResolvedValue(false);
+    vi.mocked(fetchBacklinksSummary).mockRejectedValue(
+      new DataforseoChargedTaskError("DataForSEO task failed", {
+        costUsd: 0.05,
+        path: ["v3", "backlinks", "summary", "live"],
+      }),
+    );
+
+    const client = createDataforseoClient(billingCustomer);
+    await expect(client.backlinks.summary(backlinksInput)).rejects.toThrow(
+      "DataForSEO task failed",
+    );
+
+    expect(trackMock).not.toHaveBeenCalled();
+    expect(logSelfHostMock).toHaveBeenCalledTimes(1);
+    expect(logSelfHostMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        status: "charged_error",
+        billing: {
+          costUsd: 0.05,
+          path: ["v3", "backlinks", "summary", "live"],
+        },
+      }),
+    );
+  });
+
+  it("does not fail the request when self-host usage logging throws", async () => {
+    isHostedServerAuthModeMock.mockResolvedValue(false);
+    mockDataforseoResult(0.05);
+    logSelfHostMock.mockRejectedValueOnce(new Error("db down"));
+
+    const client = createDataforseoClient(billingCustomer);
+    await expect(client.backlinks.summary(backlinksInput)).resolves.toEqual({
+      rank: 42,
+    });
   });
 
   it("checks both monthly and topup balances in parallel", async () => {
@@ -160,6 +218,7 @@ describe("meterDataforseoCall with split balances", () => {
     await client.backlinks.summary(backlinksInput);
 
     expect(checkMock).toHaveBeenCalledTimes(2);
+    expect(logSelfHostMock).not.toHaveBeenCalled();
     expect(checkMock).toHaveBeenCalledWith({
       customerId: "org_123",
       featureId: AUTUMN_SEO_DATA_BALANCE_FEATURE_ID,

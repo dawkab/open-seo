@@ -18,6 +18,7 @@ import {
 } from "@/server/lib/dataforseo/envelope";
 import { isHostedServerAuthMode } from "@/server/lib/runtime-env";
 import { AppError } from "@/server/lib/errors";
+import { logSelfHostDataforseoUsage } from "@/server/lib/dataforseo/self-host-usage";
 
 export { mapDataforseoPathToCreditFeature };
 
@@ -57,6 +58,7 @@ function meter<I, T>(
       customer,
       async () => pick(await loadDataforseoSections())(input),
       input.creditFeature ?? defaultFeature,
+      input,
     );
 }
 
@@ -155,12 +157,41 @@ async function meterDataforseoCall<T>(
   customer: BillingCustomerContext,
   execute: () => Promise<DataforseoApiResponse<T>>,
   creditFeature?: CreditFeature,
+  input?: unknown,
 ): Promise<T> {
   const isHostedMode = await isHostedServerAuthMode();
 
   if (!isHostedMode) {
-    const result = await execute();
-    return result.data;
+    try {
+      const result = await execute();
+      try {
+        await logSelfHostDataforseoUsage({
+          customer,
+          billing: result.billing,
+          status: "ok",
+          creditFeature,
+          input,
+        });
+      } catch {
+        // Logging must never fail the user-facing request.
+      }
+      return result.data;
+    } catch (error) {
+      if (error instanceof DataforseoChargedTaskError) {
+        try {
+          await logSelfHostDataforseoUsage({
+            customer,
+            billing: error.billing,
+            status: error.billing.costUsd > 0 ? "charged_error" : "error",
+            creditFeature,
+            input,
+          });
+        } catch {
+          // Logging must never fail the user-facing request.
+        }
+      }
+      throw error;
+    }
   }
 
   const billingCustomer = await getOrCreateOrganizationCustomer(customer);

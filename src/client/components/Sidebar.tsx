@@ -22,6 +22,7 @@ import { closeDropdown } from "@/client/lib/dropdown";
 import { signOutAndRedirect, useSession } from "@/lib/auth-client";
 import { isHostedClientAuthMode } from "@/lib/auth-mode";
 import { BILLING_ROUTE } from "@/shared/billing";
+import { DataforseoUsageSidebarWidget } from "@/client/features/dataforseo-usage/DataforseoUsageSidebarWidget";
 
 interface SidebarProps {
   projectId: string | null;
@@ -236,6 +237,9 @@ function SidebarFooter({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="shrink-0 border-t border-base-300 px-2 py-2 pb-safe">
+      {isHostedMode ? null : (
+        <DataforseoUsageSidebarWidget onNavigate={onNavigate} />
+      )}
       <SidebarNavLink
         icon={CircleHelp}
         label="Help & Community"
