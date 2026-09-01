@@ -8,6 +8,7 @@ import {
   navigateToBacklinksSearch,
   useBacklinksPageData,
 } from "./useBacklinksPageData";
+import { useBacklinksTrends } from "./useBacklinksTrends";
 import { useBacklinksDomainExpansion } from "./useBacklinksDomainExpansion";
 import { useBacklinksFilters } from "./useBacklinksFilters";
 import { useBacklinksSearchHistory } from "@/client/hooks/useBacklinksSearchHistory";
@@ -114,6 +115,13 @@ export function BacklinksPage({
     searchState,
     filters,
   });
+  const {
+    trendsData,
+    trendsErrorMessage,
+    trendsLoading,
+    trendsRequested,
+    requestTrends,
+  } = useBacklinksTrends({ projectId, searchState });
 
   const {
     history,
@@ -224,6 +232,13 @@ export function BacklinksPage({
           onSortingChange={handleSortingChange}
           onTabChange={handleResultTabChange}
           onViewChange={handleViewChange}
+          trends={{
+            data: trendsData,
+            loading: trendsLoading,
+            errorMessage: trendsErrorMessage,
+            requested: trendsRequested,
+            onRequest: requestTrends,
+          }}
           searchTabs={
             searchState.target
               ? {

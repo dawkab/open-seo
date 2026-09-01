@@ -89,6 +89,14 @@ export const backlinksOverviewSchema = z.object({
 
 export type BacklinksOverviewResult = z.infer<typeof backlinksOverviewSchema>;
 
+export const backlinksTrendsSchema = z.object({
+  trends: z.array(backlinksTrendRowSchema),
+  newLostTrends: z.array(backlinksNewLostTrendRowSchema),
+  fetchedAt: z.string(),
+});
+
+export type BacklinksTrendsResult = z.infer<typeof backlinksTrendsSchema>;
+
 function buildPageResultSchema<T extends z.ZodTypeAny>(rowSchema: T) {
   return z.object({
     rows: z.array(rowSchema),

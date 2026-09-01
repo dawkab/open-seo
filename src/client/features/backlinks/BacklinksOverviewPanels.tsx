@@ -6,19 +6,31 @@ import {
   BacklinksNewLostChart,
   BacklinksTrendChart,
 } from "./BacklinksPageCharts";
+import { LockedTrendChart } from "./BacklinksTrendChartUnlock";
 import type { BacklinksOverviewData } from "./backlinksPageTypes";
+import type { BacklinksTrendsData } from "./backlinksPageTypes";
 import { formatRelativeTimestamp } from "./backlinksPageUtils";
 
 type SummaryStat = { label: string; value: string; description: string };
+
+type TrendsPanelState = {
+  data: BacklinksTrendsData | undefined;
+  loading: boolean;
+  errorMessage: string | null;
+  requested: boolean;
+  onRequest: () => void;
+};
 
 export function BacklinksOverviewPanels({
   projectId,
   data,
   summaryStats,
+  trends,
 }: {
   projectId: string;
   data: BacklinksOverviewData;
   summaryStats: SummaryStat[];
+  trends: TrendsPanelState;
 }) {
   return (
     <>
@@ -55,7 +67,7 @@ export function BacklinksOverviewPanels({
           <span>- Trends include subdomains</span>
         ) : null}
       </div>
-      <OverviewGrid data={data} summaryStats={summaryStats} />
+      <OverviewGrid data={data} summaryStats={summaryStats} trends={trends} />
       {data.scope === "exact_url" ? (
         <div className="alert alert-info">
           <span>
@@ -80,9 +92,11 @@ export function BacklinksOverviewPanels({
 function OverviewGrid({
   data,
   summaryStats,
+  trends,
 }: {
   data: BacklinksOverviewData;
   summaryStats: SummaryStat[];
+  trends: TrendsPanelState;
 }) {
   // Trend charts need history/live, which only takes a whole hostname.
   const domainScope = data.scope === "domain" || data.scope === "subdomains";
@@ -92,7 +106,7 @@ function OverviewGrid({
       className={`grid grid-cols-1 gap-3 ${domainScope ? "md:grid-cols-2 xl:grid-cols-3" : ""}`}
     >
       <SummaryStatsGrid data={data} summaryStats={summaryStats} />
-      {domainScope ? <TrendPanels data={data} /> : null}
+      {domainScope ? <TrendPanels trends={trends} /> : null}
     </div>
   );
 }
@@ -128,20 +142,39 @@ function SummaryStatsGrid({
   );
 }
 
-function TrendPanels({ data }: { data: BacklinksOverviewData }) {
+function TrendPanels({ trends }: { trends: TrendsPanelState }) {
+  const showCharts =
+    trends.requested && !trends.loading && trends.data !== undefined;
+
   return (
     <>
       <TrendCard
         title="Backlink growth"
         description="Backlinks and referring domains over the last year"
       >
-        <BacklinksTrendChart data={data.trends} />
+        {showCharts ? (
+          <BacklinksTrendChart data={trends.data.trends} />
+        ) : (
+          <LockedTrendChart
+            onGenerate={trends.onRequest}
+            isLoading={trends.loading}
+            errorMessage={trends.errorMessage}
+          />
+        )}
       </TrendCard>
       <TrendCard
         title="New vs lost"
         description="Backlink acquisition and attrition"
       >
-        <BacklinksNewLostChart data={data.newLostTrends} />
+        {showCharts ? (
+          <BacklinksNewLostChart data={trends.data.newLostTrends} />
+        ) : (
+          <LockedTrendChart
+            onGenerate={trends.onRequest}
+            isLoading={trends.loading}
+            errorMessage={trends.errorMessage}
+          />
+        )}
       </TrendCard>
     </>
   );
