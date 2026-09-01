@@ -80,6 +80,14 @@ export const backlinksSummaryItemSchema = z
   })
   .passthrough();
 
+const rankedKeywordsInfoSchema = z
+  .object({
+    page_from_keywords_count_top_3: z.number().nullable().optional(),
+    page_from_keywords_count_top_10: z.number().nullable().optional(),
+    page_from_keywords_count_top_100: z.number().nullable().optional(),
+  })
+  .passthrough();
+
 export const backlinksItemSchema = z
   .object({
     domain_from: z.string().nullable().optional(),
@@ -91,9 +99,17 @@ export const backlinksItemSchema = z
     rank: z.number().nullable().optional(),
     domain_from_rank: z.number().nullable().optional(),
     page_from_rank: z.number().nullable().optional(),
+    domain_from_platform_type: z.array(z.string()).nullable().optional(),
+    page_from_title: z.string().nullable().optional(),
+    page_from_language: z.string().nullable().optional(),
+    page_from_external_links: z.number().nullable().optional(),
+    page_from_internal_links: z.number().nullable().optional(),
+    semantic_location: z.string().nullable().optional(),
+    group_count: z.number().nullable().optional(),
     backlinks_spam_score: z.number().nullable().optional(),
     backlink_spam_score: z.number().nullable().optional(),
     first_seen: z.string().nullable().optional(),
+    last_seen: z.string().nullable().optional(),
     last_visited: z.string().nullable().optional(),
     lost_date: z.string().nullable().optional(),
     is_new: z.boolean().nullable().optional(),
@@ -102,6 +118,9 @@ export const backlinksItemSchema = z
     links_count: z.number().nullable().optional(),
     rel_attributes: z.array(z.string()).nullable().optional(),
     attributes: z.array(z.string()).nullable().optional(),
+    ranked_keywords_info: rankedKeywordsInfoSchema.nullable().optional(),
+    url_to_redirect_target: z.string().nullable().optional(),
+    url_to_status_code: z.number().nullable().optional(),
   })
   .passthrough();
 

@@ -189,7 +189,7 @@ it("translates filters into DataForSEO conditions for backlink rows", async () =
         include: "blog",
         minDomainRank: 30,
         linkType: "dofollow",
-        hideLost: true,
+        linkStatus: "lost",
       },
     },
     billingCustomer,
@@ -205,7 +205,7 @@ it("translates filters into DataForSEO conditions for backlink rows", async () =
         "and",
         ["dofollow", "=", true],
         "and",
-        ["is_lost", "=", false],
+        ["is_lost", "=", true],
       ],
     }),
   );

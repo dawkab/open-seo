@@ -20,8 +20,11 @@ import type {
 const BACKLINKS_ROWS_SORT_FIELDS: Record<BacklinksRowsSortField, string> = {
   rank: "rank",
   domainRank: "domain_from_rank",
+  pageFromRank: "page_from_rank",
+  pageKeywords: "page_from_keywords_count_top_100",
   spamScore: "backlink_spam_score",
   firstSeen: "first_seen",
+  pageFromExternalLinks: "page_from_external_links",
 };
 
 const REFERRING_DOMAINS_SORT_FIELDS: Record<ReferringDomainsSortField, string> =
@@ -82,6 +85,12 @@ export function buildBacklinksRowsApiFilters(
   );
   collectNumericRange(
     conditions,
+    "page_from_rank",
+    filters.minPageFromRank,
+    filters.maxPageFromRank,
+  );
+  collectNumericRange(
+    conditions,
     "rank",
     filters.minLinkAuthority,
     filters.maxLinkAuthority,
@@ -92,17 +101,38 @@ export function buildBacklinksRowsApiFilters(
     filters.minSpamScore,
     filters.maxSpamScore,
   );
-  if (filters.linkType) {
-    conditions.push(["dofollow", "=", filters.linkType === "dofollow"]);
+  if (filters.linkType === "dofollow") {
+    conditions.push(["dofollow", "=", true]);
+  } else if (filters.linkType === "nofollow") {
+    conditions.push(["dofollow", "=", false]);
   }
-  if (filters.hideLost) {
-    conditions.push(["is_lost", "=", false]);
+  if (filters.itemType) {
+    conditions.push(["item_type", "=", filters.itemType]);
+  }
+  if (filters.linkStatus === "new") {
+    conditions.push(["is_new", "=", true]);
+  } else if (filters.linkStatus === "lost") {
+    conditions.push(["is_lost", "=", true]);
+  }
+  if (filters.platformType) {
+    conditions.push(["domain_from_platform_type", "has", filters.platformType]);
   }
   if (filters.hideBroken) {
     conditions.push(["is_broken", "=", false]);
   }
   if (filters.domainFrom) {
     conditions.push(["domain_from", "=", filters.domainFrom]);
+  }
+
+  const searchField =
+    filters.searchIn === "anchor"
+      ? "anchor"
+      : filters.searchIn === "title"
+        ? "page_from_title"
+        : "url_from";
+  const searchPhrase = filters.searchPhrase?.trim();
+  if (searchPhrase) {
+    conditions.push([searchField, "ilike", `%${escapeLikeTerm(searchPhrase)}%`]);
   }
 
   return finishFilters("url_from", filters.include, conditions);
