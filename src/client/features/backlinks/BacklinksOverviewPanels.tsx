@@ -143,8 +143,8 @@ function SummaryStatsGrid({
 }
 
 function TrendPanels({ trends }: { trends: TrendsPanelState }) {
-  const showCharts =
-    trends.requested && !trends.loading && trends.data !== undefined;
+  const chartData =
+    trends.requested && !trends.loading ? trends.data : undefined;
 
   return (
     <>
@@ -152,8 +152,8 @@ function TrendPanels({ trends }: { trends: TrendsPanelState }) {
         title="Backlink growth"
         description="Backlinks and referring domains over the last year"
       >
-        {showCharts ? (
-          <BacklinksTrendChart data={trends.data.trends} />
+        {chartData ? (
+          <BacklinksTrendChart data={chartData.trends} />
         ) : (
           <LockedTrendChart
             onGenerate={trends.onRequest}
@@ -166,8 +166,8 @@ function TrendPanels({ trends }: { trends: TrendsPanelState }) {
         title="New vs lost"
         description="Backlink acquisition and attrition"
       >
-        {showCharts ? (
-          <BacklinksNewLostChart data={trends.data.newLostTrends} />
+        {chartData ? (
+          <BacklinksNewLostChart data={chartData.newLostTrends} />
         ) : (
           <LockedTrendChart
             onGenerate={trends.onRequest}
