@@ -280,6 +280,51 @@ async function getOrganicHistory(
         fromCache: true,
       };
     }
+
+    // Pre-split deployments stored history inside domain:overview:v4.
+    // Rehydrate so previously paid Lumirea/etc. charts unlock without a click.
+    const legacyOverviewKey = await buildCacheKey("domain:overview:v4", {
+      organizationId: billingCustomer.organizationId,
+      projectId: input.projectId,
+      domain,
+      locationCode: input.locationCode,
+      languageCode: input.languageCode,
+    });
+    const legacyRaw = await getCached(legacyOverviewKey);
+    const legacy = z
+      .object({
+        history: z.array(historyPointSchema).optional(),
+        fetchedAt: z.string().optional(),
+      })
+      .safeParse(legacyRaw);
+    if (
+      legacy.success &&
+      legacy.data.history &&
+      legacy.data.history.length > 1 &&
+      (!legacy.data.fetchedAt || isCachedAtFresh(legacy.data.fetchedAt))
+    ) {
+      const migrated: z.infer<typeof domainHistoryResultSchema> = {
+        domain,
+        history: legacy.data.history,
+        fetchedAt: legacy.data.fetchedAt ?? new Date().toISOString(),
+      };
+      waitUntil(
+        setCached(cacheKey, migrated, DOMAIN_OVERVIEW_TTL_SECONDS).catch(
+          (error) => {
+            console.error(
+              "domain.organic-history.legacy-migrate failed:",
+              error,
+            );
+          },
+        ),
+      );
+      return {
+        ...migrated,
+        scope: target.scope,
+        displayTarget: target.display,
+        fromCache: true,
+      };
+    }
   }
 
   if (!input.generate && !input.skipCache) {

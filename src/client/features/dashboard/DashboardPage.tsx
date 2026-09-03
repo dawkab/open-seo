@@ -351,9 +351,12 @@ export function DashboardPage({ projectId }: { projectId: string }) {
                 history: domainCharts.history,
                 loading: domainCharts.loading,
                 errorMessage: domainCharts.errorMessage,
-                unlocked: domainCharts.hasCharts,
                 fromCache: domainCharts.fromCache,
-                onGenerate: domainCharts.requestHistory,
+                historyLoaded: domainCharts.historyLoaded,
+                trafficUnlocked: domainCharts.trafficUnlocked,
+                positionsUnlocked: domainCharts.positionsUnlocked,
+                onGenerateTraffic: domainCharts.requestTraffic,
+                onGeneratePositions: domainCharts.requestPositions,
               }}
               action={
                 <Link

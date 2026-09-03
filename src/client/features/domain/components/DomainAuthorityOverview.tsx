@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import {
   Area,
@@ -71,10 +71,13 @@ export type DomainChartsState = {
   history: DomainHistoryPoint[];
   loading: boolean;
   errorMessage: string | null;
-  /** True when charts are unlocked (cache hit or user generated). */
-  unlocked: boolean;
   fromCache: boolean;
-  onGenerate: () => void;
+  /** True when shared history is already loaded (second chart unlock is free). */
+  historyLoaded: boolean;
+  trafficUnlocked: boolean;
+  positionsUnlocked: boolean;
+  onGenerateTraffic: () => void;
+  onGeneratePositions: () => void;
 };
 
 function formatUsd(value: number | null, hasData: boolean): string {
@@ -255,159 +258,153 @@ function PositionsTooltip({
   );
 }
 
-function OrganicCharts({
-  history,
-}: {
-  history: DomainHistoryPoint[];
-}) {
+function TrafficChart({ history }: { history: DomainHistoryPoint[] }) {
+  return (
+    <div className="h-[200px] w-full min-w-0">
+      <ResponsiveContainer width="100%" height="100%">
+        <AreaChart
+          data={history}
+          margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
+        >
+          <CartesianGrid
+            stroke={COLORS.grid}
+            vertical={false}
+            strokeDasharray="0"
+          />
+          <XAxis
+            dataKey="label"
+            tick={{ fontSize: 10, fill: COLORS.label }}
+            tickLine={false}
+            axisLine={false}
+            minTickGap={28}
+          />
+          <YAxis
+            orientation="right"
+            tickFormatter={formatCompact}
+            tick={{ fontSize: 10, fill: COLORS.traffic }}
+            tickLine={false}
+            axisLine={false}
+            width={36}
+          />
+          <Tooltip content={<TrafficTooltip />} />
+          <Area
+            type="monotone"
+            dataKey="traffic"
+            stroke={COLORS.traffic}
+            fill={COLORS.trafficFill}
+            strokeWidth={2}
+            isAnimationActive={false}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+function PositionsChart({ history }: { history: DomainHistoryPoint[] }) {
   const [visible, setVisible] = useState<Record<string, boolean>>(() =>
     Object.fromEntries(POSITION_SERIES.map((s) => [s.key, true])),
   );
 
-  const chartData = useMemo(() => history, [history]);
-
   return (
-    <div className="space-y-6 border-t border-base-300 px-5 py-5">
-      <div>
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <p className="text-sm font-medium">Avg. organic traffic</p>
-        </div>
-        <div className="h-[200px] w-full min-w-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart
-              data={chartData}
-              margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
+    <div>
+      <div className="mb-2 flex flex-wrap justify-end gap-x-3 gap-y-1">
+        {POSITION_SERIES.map((series) => {
+          const on = visible[series.key] !== false;
+          return (
+            <button
+              key={series.key}
+              type="button"
+              className="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
+              onClick={() =>
+                setVisible((prev) => ({
+                  ...prev,
+                  [series.key]: !on,
+                }))
+              }
             >
-              <CartesianGrid
-                stroke={COLORS.grid}
-                vertical={false}
-                strokeDasharray="0"
+              <span
+                className="inline-flex size-3 items-center justify-center rounded-[3px] border"
+                style={{
+                  backgroundColor: on ? series.color : "transparent",
+                  borderColor: series.color,
+                }}
               />
-              <XAxis
-                dataKey="label"
-                tick={{ fontSize: 10, fill: COLORS.label }}
-                tickLine={false}
-                axisLine={false}
-                minTickGap={28}
-              />
-              <YAxis
-                orientation="right"
-                tickFormatter={formatCompact}
-                tick={{ fontSize: 10, fill: COLORS.traffic }}
-                tickLine={false}
-                axisLine={false}
-                width={36}
-              />
-              <Tooltip content={<TrafficTooltip />} />
-              <Area
-                type="monotone"
-                dataKey="traffic"
-                stroke={COLORS.traffic}
-                fill={COLORS.trafficFill}
-                strokeWidth={2}
-                isAnimationActive={false}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+              {series.label}
+            </button>
+          );
+        })}
       </div>
-
-      <div>
-        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-          <p className="text-sm font-medium">Organic positions</p>
-          <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {POSITION_SERIES.map((series) => {
-              const on = visible[series.key] !== false;
-              return (
-                <button
+      <div className="h-[220px] w-full min-w-0">
+        <ResponsiveContainer width="100%" height="100%">
+          <AreaChart
+            data={history}
+            margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
+          >
+            <CartesianGrid
+              stroke={COLORS.grid}
+              vertical={false}
+              strokeDasharray="0"
+            />
+            <XAxis
+              dataKey="label"
+              tick={{ fontSize: 10, fill: COLORS.label }}
+              tickLine={false}
+              axisLine={false}
+              minTickGap={28}
+            />
+            <YAxis
+              orientation="right"
+              allowDecimals={false}
+              tickFormatter={formatCompact}
+              tick={{ fontSize: 10, fill: COLORS.label }}
+              tickLine={false}
+              axisLine={false}
+              width={36}
+            />
+            <Tooltip content={<PositionsTooltip />} />
+            {POSITION_SERIES.map((series) =>
+              visible[series.key] === false ? null : (
+                <Area
                   key={series.key}
-                  type="button"
-                  className="inline-flex items-center gap-1.5 text-[11px] text-base-content/65"
-                  onClick={() =>
-                    setVisible((prev) => ({
-                      ...prev,
-                      [series.key]: !on,
-                    }))
-                  }
-                >
-                  <span
-                    className="inline-flex size-3 items-center justify-center rounded-[3px] border"
-                    style={{
-                      backgroundColor: on ? series.color : "transparent",
-                      borderColor: series.color,
-                    }}
-                  />
-                  {series.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-        <div className="h-[220px] w-full min-w-0">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart
-              data={chartData}
-              margin={{ top: 8, right: 12, bottom: 0, left: 0 }}
-            >
-              <CartesianGrid
-                stroke={COLORS.grid}
-                vertical={false}
-                strokeDasharray="0"
-              />
-              <XAxis
-                dataKey="label"
-                tick={{ fontSize: 10, fill: COLORS.label }}
-                tickLine={false}
-                axisLine={false}
-                minTickGap={28}
-              />
-              <YAxis
-                orientation="right"
-                allowDecimals={false}
-                tickFormatter={formatCompact}
-                tick={{ fontSize: 10, fill: COLORS.label }}
-                tickLine={false}
-                axisLine={false}
-                width={36}
-              />
-              <Tooltip content={<PositionsTooltip />} />
-              {POSITION_SERIES.map((series) =>
-                visible[series.key] === false ? null : (
-                  <Area
-                    key={series.key}
-                    type="monotone"
-                    dataKey={series.key}
-                    name={series.label}
-                    stackId="positions"
-                    stroke={series.color}
-                    fill={series.color}
-                    fillOpacity={0.92}
-                    isAnimationActive={false}
-                  />
-                ),
-              )}
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
+                  type="monotone"
+                  dataKey={series.key}
+                  name={series.label}
+                  stackId="positions"
+                  stroke={series.color}
+                  fill={series.color}
+                  fillOpacity={0.92}
+                  isAnimationActive={false}
+                />
+              ),
+            )}
+          </AreaChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
 }
 
-function LockedOrganicCharts({
+function LockedChartPanel({
+  title,
   onGenerate,
   isLoading,
   errorMessage,
+  historyLoaded,
 }: {
+  title: string;
   onGenerate: () => void;
   isLoading: boolean;
   errorMessage: string | null;
+  historyLoaded: boolean;
 }) {
-  const label = `Generate chart (${DOMAIN_HISTORY_COST_CENTS}¢)`;
+  const label = historyLoaded
+    ? "Show chart"
+    : `Generate chart (${DOMAIN_HISTORY_COST_CENTS}¢)`;
   return (
-    <div className="space-y-3 border-t border-base-300 px-5 py-5">
+    <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-sm font-medium">Performance & organic positions</p>
+        <p className="text-sm font-medium">{title}</p>
         <button
           type="button"
           className="btn btn-ghost btn-xs h-auto min-h-0 py-1 text-xs font-medium normal-case text-primary"
@@ -424,7 +421,7 @@ function LockedOrganicCharts({
           )}
         </button>
       </div>
-      <div className="relative h-56 overflow-hidden rounded-xl border border-base-300 bg-base-200/40">
+      <div className="relative h-48 overflow-hidden rounded-xl border border-base-300 bg-base-200/40">
         <div
           className="absolute inset-0 blur-md opacity-70"
           style={{
@@ -449,6 +446,42 @@ function LockedOrganicCharts({
   );
 }
 
+function ChartSections({ charts }: { charts: DomainChartsState }) {
+  return (
+    <div className="space-y-6 border-t border-base-300 px-5 py-5">
+      {charts.trafficUnlocked && charts.history.length > 1 ? (
+        <div>
+          <p className="mb-2 text-sm font-medium">Avg. organic traffic</p>
+          <TrafficChart history={charts.history} />
+        </div>
+      ) : (
+        <LockedChartPanel
+          title="Avg. organic traffic"
+          onGenerate={charts.onGenerateTraffic}
+          isLoading={charts.loading}
+          errorMessage={charts.errorMessage}
+          historyLoaded={charts.historyLoaded}
+        />
+      )}
+
+      {charts.positionsUnlocked && charts.history.length > 1 ? (
+        <div>
+          <p className="mb-2 text-sm font-medium">Organic positions</p>
+          <PositionsChart history={charts.history} />
+        </div>
+      ) : (
+        <LockedChartPanel
+          title="Organic positions"
+          onGenerate={charts.onGeneratePositions}
+          isLoading={charts.loading}
+          errorMessage={charts.errorMessage}
+          historyLoaded={charts.historyLoaded}
+        />
+      )}
+    </div>
+  );
+}
+
 export function DomainAuthorityOverview({
   overview,
   title = "Overview",
@@ -466,14 +499,18 @@ export function DomainAuthorityOverview({
     scope?: ResearchScope;
     locationCode?: number;
   };
-  /** Yearly charts: blurred until unlocked (cache hit or Generate). */
+  /** Yearly charts: each blurred until unlocked (cache hit or Generate). */
   charts?: DomainChartsState;
 }) {
   const hasData = overview.hasData;
   const authority = resolveAuthority(overview);
   const stamp = formatDay(overview.fetchedAt);
   const refreshMutation = useRefreshDomainOverview();
-  const chartsUnlocked = Boolean(charts?.unlocked && charts.history.length > 1);
+  const anyChartOpen = Boolean(
+    charts &&
+      ((charts.trafficUnlocked || charts.positionsUnlocked) &&
+        charts.history.length > 1),
+  );
 
   return (
     <div className="overflow-hidden rounded-xl border border-base-300 bg-base-100 shadow-sm">
@@ -483,7 +520,7 @@ export function DomainAuthorityOverview({
           {stamp ? (
             <p className="mt-0.5 text-[11px] text-base-content/45">
               Updated {stamp}
-              {chartsUnlocked && charts?.fromCache
+              {anyChartOpen && charts?.fromCache
                 ? " · charts from cache"
                 : " · stats refresh on visit (max once per 24h)"}
             </p>
@@ -553,17 +590,7 @@ export function DomainAuthorityOverview({
         </div>
       </div>
 
-      {charts ? (
-        chartsUnlocked ? (
-          <OrganicCharts history={charts.history} />
-        ) : (
-          <LockedOrganicCharts
-            onGenerate={charts.onGenerate}
-            isLoading={charts.loading}
-            errorMessage={charts.errorMessage}
-          />
-        )
-      ) : null}
+      {charts ? <ChartSections charts={charts} /> : null}
     </div>
   );
 }

@@ -615,9 +615,12 @@ export function DomainOverviewPage({
                 history: organicHistory.history,
                 loading: organicHistory.loading,
                 errorMessage: organicHistory.errorMessage,
-                unlocked: organicHistory.hasCharts,
                 fromCache: organicHistory.fromCache,
-                onGenerate: organicHistory.requestHistory,
+                historyLoaded: organicHistory.historyLoaded,
+                trafficUnlocked: organicHistory.trafficUnlocked,
+                positionsUnlocked: organicHistory.positionsUnlocked,
+                onGenerateTraffic: organicHistory.requestTraffic,
+                onGeneratePositions: organicHistory.requestPositions,
               }}
             />
 
