@@ -11,19 +11,30 @@ function makeBacklinkRow(overrides: Partial<BacklinksRow> = {}): BacklinksRow {
     domainFrom: "example.org",
     urlFrom: "https://example.org/post",
     urlTo: "https://example.com/path",
+    pageFromTitle: "Example post",
+    pageFromLanguage: "en",
+    platformTypes: ["blogs"],
+    semanticLocation: "article",
     anchor: "Example",
-    itemType: "organic",
+    itemType: "anchor",
     isDofollow: true,
     relAttributes: ["noopener", "noreferrer"],
     rank: 123,
     domainFromRank: 45,
     pageFromRank: 12,
+    pageFromExternalLinks: 18,
+    pageFromInternalLinks: 42,
+    pageFromKeywords: 230,
     spamScore: 10,
     firstSeen: "2025-01-01",
     lastSeen: "2025-01-15",
+    isNew: false,
     isLost: false,
     isBroken: false,
     linksCount: 2,
+    groupCount: 5,
+    urlToRedirectTarget: null,
+    urlToStatusCode: 200,
     ...overrides,
   };
 }
@@ -76,9 +87,9 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Domain","Source URL","Target URL"');
+    expect(content).toContain('"Referring Page Title","Referring Page URL","Page Type"');
     expect(content).not.toContain('"Ahrefs DR"');
-    expect(content).toContain('"example.org"');
+    expect(content).toContain('"https://example.org/post"');
     expect(content).toContain('"noopener, noreferrer"');
   });
 
@@ -108,7 +119,7 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain('"Domain Rank","Ahrefs DR","Source Page Rank"');
+    expect(content).toContain('"UR","Ext. Links","Keywords Top 100"');
     expect(content).toContain('"33"');
   });
 
@@ -169,7 +180,6 @@ describe("buildBacklinksTabExport", () => {
       },
     });
 
-    expect(content).toContain("\"'=cmd|' /C calc'!A0\"");
     expect(content).toContain('"\'+https://evil.example/source"');
     expect(content).toContain('"\'@https://evil.example/target"');
     expect(content).toContain('"\'\tformula"');

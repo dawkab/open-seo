@@ -3,12 +3,12 @@ import type {
   BacklinksSearchState,
   BacklinksTabRows,
 } from "./backlinksPageTypes";
+import { formatPageTypeCategory } from "./backlinksPageCategory";
 import type { DomainRatings } from "./useAhrefsDomainRatings";
 
 /**
- * Builds the export table for the active tab. When `domainRatings` is loaded
- * (the user clicked "Ahrefs DR"), an Ahrefs DR column is included for the
- * Backlinks and Referring Domains tabs, matching the on-screen table.
+ * Builds the export table for the active tab. Ahrefs DR is included for the
+ * Backlinks and Referring Domains tabs when ratings are loaded.
  */
 export function buildBacklinksTabExport(args: {
   tab: BacklinksSearchState["tab"];
@@ -24,42 +24,48 @@ export function buildBacklinksTabExport(args: {
   if (tab === "backlinks") {
     return {
       headers: [
-        "Domain",
-        "Source URL",
-        "Target URL",
+        "Referring Page Title",
+        "Referring Page URL",
+        "Page Type",
+        "Language",
+        ...(domainRatings ? ["Ahrefs DR"] : []),
+        "UR",
+        "Ext. Links",
+        "Keywords Top 100",
         "Anchor",
-        "Type",
+        "Target URL",
+        "Redirect Target",
         "Dofollow",
         "Rel Attributes",
-        "Domain Rank",
-        ...(domainRatings ? ["Ahrefs DR"] : []),
-        "Source Page Rank",
-        "Target Rank",
-        "Spam Score",
         "First Seen",
         "Last Seen",
+        "New",
         "Lost",
         "Broken",
         "Links Count",
+        "Group Count",
       ],
       rows: rows.backlinks.map((row) => [
-        row.domainFrom,
+        row.pageFromTitle,
         row.urlFrom,
-        row.urlTo,
-        row.anchor,
-        row.itemType,
-        row.isDofollow,
-        row.relAttributes.join(", "),
-        row.domainFromRank,
+        formatPageTypeCategory(row),
+        row.pageFromLanguage,
         ...(domainRatings ? [ratingFor(row.domainFrom)] : []),
         row.pageFromRank,
-        row.rank,
-        row.spamScore,
+        row.pageFromExternalLinks,
+        row.pageFromKeywords,
+        row.anchor,
+        row.urlTo,
+        row.urlToRedirectTarget,
+        row.isDofollow,
+        row.relAttributes.join(", "),
         row.firstSeen,
         row.lastSeen,
+        row.isNew,
         row.isLost,
         row.isBroken,
         row.linksCount,
+        row.groupCount,
       ]),
     };
   }

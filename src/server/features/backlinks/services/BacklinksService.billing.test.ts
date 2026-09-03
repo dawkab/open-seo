@@ -75,7 +75,7 @@ beforeEach(() => {
   vi.clearAllMocks();
 });
 
-it("profiles only the summary and history for the overview and reuses cache on repeat", async () => {
+it("profiles only the summary for the overview and reuses cache on repeat", async () => {
   mockTarget();
   backlinksSummaryMock.mockResolvedValue({
     rank: 42,
@@ -91,6 +91,29 @@ it("profiles only the summary and history for the overview and reuses cache on r
     new_referring_domains: 8,
     lost_referring_domains: 2,
   });
+
+  const first = await service.profileOverview(
+    { target: "example.com" },
+    billingCustomer,
+  );
+  const second = await service.profileOverview(
+    { target: "example.com" },
+    billingCustomer,
+  );
+
+  expect(first.overview.summary.backlinks).toBe(1200);
+  expect(first.overview.trends).toEqual([]);
+  expect(first.overview.newLostTrends).toEqual([]);
+  expect(backlinksRowsMock).not.toHaveBeenCalled();
+  expect(referringDomainsMock).not.toHaveBeenCalled();
+  expect(domainPagesMock).not.toHaveBeenCalled();
+  expect(backlinksSummaryMock).toHaveBeenCalledOnce();
+  expect(backlinksHistoryMock).not.toHaveBeenCalled();
+  expect(second).toEqual(first);
+});
+
+it("profiles history trends on demand and reuses cache on repeat", async () => {
+  mockTarget();
   backlinksHistoryMock.mockResolvedValue([
     {
       date: "2026-02-01",
@@ -104,21 +127,18 @@ it("profiles only the summary and history for the overview and reuses cache on r
     },
   ]);
 
-  const first = await service.profileOverview(
+  const first = await service.profileTrends(
     { target: "example.com" },
     billingCustomer,
   );
-  const second = await service.profileOverview(
+  const second = await service.profileTrends(
     { target: "example.com" },
     billingCustomer,
   );
 
-  expect(first.overview.summary.backlinks).toBe(1200);
-  expect(first.overview.trends).toHaveLength(1);
-  expect(backlinksRowsMock).not.toHaveBeenCalled();
-  expect(referringDomainsMock).not.toHaveBeenCalled();
-  expect(domainPagesMock).not.toHaveBeenCalled();
-  expect(backlinksSummaryMock).toHaveBeenCalledOnce();
+  expect(first.trends.trends).toHaveLength(1);
+  expect(first.trends.newLostTrends).toHaveLength(1);
+  expect(backlinksSummaryMock).not.toHaveBeenCalled();
   expect(backlinksHistoryMock).toHaveBeenCalledOnce();
   expect(second).toEqual(first);
 });
@@ -189,7 +209,7 @@ it("translates filters into DataForSEO conditions for backlink rows", async () =
         include: "blog",
         minDomainRank: 30,
         linkType: "dofollow",
-        hideLost: true,
+        linkStatus: "lost",
       },
     },
     billingCustomer,
@@ -205,7 +225,7 @@ it("translates filters into DataForSEO conditions for backlink rows", async () =
         "and",
         ["dofollow", "=", true],
         "and",
-        ["is_lost", "=", false],
+        ["is_lost", "=", true],
       ],
     }),
   );

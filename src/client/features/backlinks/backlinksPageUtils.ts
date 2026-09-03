@@ -85,6 +85,14 @@ export function formatCompactDate(value: string | null | undefined) {
   });
 }
 
+export function formatCompactNumber(value: number | null | undefined) {
+  if (value == null) return "-";
+  return new Intl.NumberFormat(undefined, {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  }).format(value);
+}
+
 export function formatMonthLabel(value: string) {
   const parsed = new Date(value);
   if (Number.isNaN(parsed.getTime())) return value;

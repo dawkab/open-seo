@@ -19,10 +19,12 @@ import {
 import {
   backlinksOverviewSchema,
   backlinksRowsPageResultSchema,
+  backlinksTrendsSchema,
   referringDomainsPageResultSchema,
   topPagesPageResultSchema,
   type BacklinksOverviewResult,
   type BacklinksRowsPageResult,
+  type BacklinksTrendsResult,
   type ReferringDomainsPageResult,
   type TopPagesPageResult,
 } from "@/server/features/backlinks/services/backlinksOverviewSchema";
@@ -67,6 +69,10 @@ const BACKLINKS_TAB_TTL_SECONDS = 6 * 60 * 60;
 
 const backlinksOverviewCacheSchema = z.object({
   overview: backlinksOverviewSchema,
+});
+
+const backlinksTrendsCacheSchema = z.object({
+  trends: backlinksTrendsSchema,
 });
 
 export type BacklinksCache = {
@@ -118,30 +124,17 @@ export async function profileBacklinksOverview(
     return { overview };
   }
 
-  const dateRange = buildBacklinksDateRange(now);
-
-  const [summary, history] = await Promise.all([
-    dataforseo.backlinks.summary({
-      target: normalizedTarget.apiTarget,
-      includeSubdomains: normalizedTarget.includeSubdomains,
-      creditFeature,
-    }),
-    // history/live only accepts a hostname and has no include_subdomains field,
-    // so trends are unavailable for a page and subdomain-inclusive otherwise.
-    normalizedTarget.scope === "exact_url"
-      ? Promise.resolve([])
-      : dataforseo.backlinks.history({
-          target: normalizedTarget.apiTarget,
-          ...dateRange,
-          creditFeature,
-        }),
-  ]);
+  const summary = await dataforseo.backlinks.summary({
+    target: normalizedTarget.apiTarget,
+    includeSubdomains: normalizedTarget.includeSubdomains,
+    creditFeature,
+  });
 
   const overview = buildOverviewResult({
     normalizedTarget,
     now,
     summary,
-    history,
+    history: [],
   });
   await cacheValue(
     cache,
@@ -151,6 +144,53 @@ export async function profileBacklinksOverview(
   );
 
   return { overview };
+}
+
+export async function profileBacklinksTrends(
+  cache: BacklinksCache,
+  cacheKey: string,
+  input: BacklinksLookupInput,
+  billingCustomer: BillingCustomerContext,
+  creditFeature?: CreditFeature,
+): Promise<{ trends: BacklinksTrendsResult }> {
+  const cached = backlinksTrendsCacheSchema.safeParse(await cache.get(cacheKey));
+  if (cached.success) {
+    return { trends: cached.data.trends };
+  }
+
+  const normalizedTarget = normalizeBacklinksTarget(input.target, {
+    scope: input.scope,
+  });
+
+  if (
+    normalizedTarget.scope === "exact_url" ||
+    normalizedTarget.scope === "subfolder"
+  ) {
+    throw new AppError(
+      "VALIDATION_ERROR",
+      "Trend charts need Domain or Subdomains scope.",
+    );
+  }
+
+  const dataforseo = createDataforseoClient(billingCustomer);
+  const now = new Date();
+  const dateRange = buildBacklinksDateRange(now);
+
+  const history = await dataforseo.backlinks.history({
+    target: normalizedTarget.apiTarget,
+    ...dateRange,
+    creditFeature,
+  });
+
+  const trends = buildTrendsResult({ now, history });
+  await cacheValue(
+    cache,
+    cacheKey,
+    { trends },
+    BACKLINKS_OVERVIEW_TTL_SECONDS,
+  );
+
+  return { trends };
 }
 
 export async function profileBacklinksRowsPage(
@@ -306,13 +346,8 @@ function buildBacklinksDateRange(now: Date): BacklinksDateRange {
   };
 }
 
-function buildOverviewResult(args: {
-  normalizedTarget: ReturnType<typeof normalizeBacklinksTarget>;
-  now: Date;
-  summary: BacklinksSummaryItem;
-  history: BacklinksHistoryItem[];
-}): BacklinksOverviewResult {
-  const historyRows = args.history
+function mapHistoryRows(history: BacklinksHistoryItem[]) {
+  return history
     .map((item) => ({
       date: normalizeHistoryDate(item.date),
       backlinks: item.backlinks ?? null,
@@ -332,6 +367,39 @@ function buildOverviewResult(args: {
         date: string;
       } => item.date !== null,
     );
+}
+
+function buildTrendsResult(args: {
+  now: Date;
+  history: BacklinksHistoryItem[];
+}): BacklinksTrendsResult {
+  const historyRows = mapHistoryRows(args.history);
+
+  return {
+    trends: historyRows.map((item) => ({
+      date: item.date,
+      backlinks: item.backlinks,
+      referringDomains: item.referringDomains,
+      rank: item.rank,
+    })),
+    newLostTrends: historyRows.map((item) => ({
+      date: item.date,
+      newBacklinks: item.newBacklinks,
+      lostBacklinks: item.lostBacklinks,
+      newReferringDomains: item.newReferringDomains,
+      lostReferringDomains: item.lostReferringDomains,
+    })),
+    fetchedAt: args.now.toISOString(),
+  };
+}
+
+function buildOverviewResult(args: {
+  normalizedTarget: ReturnType<typeof normalizeBacklinksTarget>;
+  now: Date;
+  summary: BacklinksSummaryItem;
+  history: BacklinksHistoryItem[];
+}): BacklinksOverviewResult {
+  const historyRows = mapHistoryRows(args.history);
 
   return {
     target: args.normalizedTarget.apiTarget,

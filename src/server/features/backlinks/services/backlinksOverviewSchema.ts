@@ -4,6 +4,10 @@ const backlinksRowSchema = z.object({
   domainFrom: z.string().nullable(),
   urlFrom: z.string().nullable(),
   urlTo: z.string().nullable(),
+  pageFromTitle: z.string().nullable(),
+  pageFromLanguage: z.string().nullable(),
+  platformTypes: z.array(z.string()),
+  semanticLocation: z.string().nullable(),
   anchor: z.string().nullable(),
   itemType: z.string().nullable(),
   isDofollow: z.boolean().nullable(),
@@ -11,12 +15,19 @@ const backlinksRowSchema = z.object({
   rank: z.number().nullable(),
   domainFromRank: z.number().nullable(),
   pageFromRank: z.number().nullable(),
+  pageFromExternalLinks: z.number().nullable(),
+  pageFromInternalLinks: z.number().nullable(),
+  pageFromKeywords: z.number().nullable(),
   spamScore: z.number().nullable(),
   firstSeen: z.string().nullable(),
   lastSeen: z.string().nullable(),
+  isNew: z.boolean(),
   isLost: z.boolean(),
   isBroken: z.boolean(),
   linksCount: z.number().nullable(),
+  groupCount: z.number().nullable(),
+  urlToRedirectTarget: z.string().nullable(),
+  urlToStatusCode: z.number().nullable(),
 });
 
 const referringDomainRowSchema = z.object({
@@ -77,6 +88,14 @@ export const backlinksOverviewSchema = z.object({
 });
 
 export type BacklinksOverviewResult = z.infer<typeof backlinksOverviewSchema>;
+
+export const backlinksTrendsSchema = z.object({
+  trends: z.array(backlinksTrendRowSchema),
+  newLostTrends: z.array(backlinksNewLostTrendRowSchema),
+  fetchedAt: z.string(),
+});
+
+export type BacklinksTrendsResult = z.infer<typeof backlinksTrendsSchema>;
 
 function buildPageResultSchema<T extends z.ZodTypeAny>(rowSchema: T) {
   return z.object({

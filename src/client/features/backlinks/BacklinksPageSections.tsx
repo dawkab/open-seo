@@ -1,6 +1,10 @@
 import { useEffect, useMemo } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import type { OnChangeFn, SortingState } from "@tanstack/react-table";
+import {
+  BacklinksAhrefsFilterBar,
+  BacklinksResultsToolbar,
+} from "./BacklinksAhrefsFilterBar";
 import { BacklinksFilterPanel } from "./BacklinksFilterPanel";
 import { BacklinksTable } from "./BacklinksTable";
 import { ReferringDomainsTable } from "./ReferringDomainsTable";
@@ -11,7 +15,6 @@ import type {
 } from "./backlinksPageTypes";
 import { TAB_DESCRIPTIONS } from "./backlinksPageUtils";
 import {
-  BacklinksActionsMenu,
   BacklinksExportMenu,
 } from "./BacklinksToolbarMenus";
 import { buildBacklinksTabExport } from "./export";
@@ -102,12 +105,18 @@ export function BacklinksResultsCard({
   // re-click (e.g. after paging or switching to the Referring Domains tab).
   // KV-cached, so re-requesting already-known domains is nearly free.
   useEffect(() => {
-    if (!domainRatings) return;
+    if (activeTab !== "backlinks") return;
     const missing = ratableDomains.filter(
-      (domain) => !Object.hasOwn(domainRatings, domain),
+      (domain) => !domainRatings || !Object.hasOwn(domainRatings, domain),
     );
     if (missing.length > 0) void loadRatings(missing);
-  }, [domainRatings, ratableDomains, loadRatings]);
+  }, [activeTab, domainRatings, ratableDomains, loadRatings]);
+
+  const handleLinkStatusChange = (linkStatus: string) => {
+    const next = { ...filters.backlinks.values, linkStatus };
+    filters.backlinks.apply(next);
+    onPageChange(1);
+  };
 
   return (
     <div className="border border-base-300 rounded-xl bg-base-100 overflow-hidden">
@@ -139,78 +148,66 @@ export function BacklinksResultsCard({
             headers={exportTable.headers}
             rows={exportTable.rows}
           />
-          {activeTab !== "pages" ? (
-            <BacklinksActionsMenu
-              isLoadingRatings={isLoadingRatings}
-              loadRatings={loadRatings}
-              ratableDomains={ratableDomains}
-            />
+          {activeTab !== "pages" && isLoadingRatings ? (
+            <span className="text-xs text-base-content/55">Loading DR…</span>
           ) : null}
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-base-300">
-        <button
-          className={`btn btn-ghost btn-sm gap-1.5 ${filters.showFilters ? "btn-active" : ""}`}
-          onClick={() => filters.setShowFilters((current) => !current)}
-          title="Toggle table filters"
-        >
-          <SlidersHorizontal className="size-3.5" />
-          Filters
-          {activeFilterCount > 0 ? (
-            <span className="badge badge-xs badge-primary border-0 text-primary-content">
-              {activeFilterCount}
-            </span>
-          ) : null}
-        </button>
-        {activeTab === "backlinks" ? (
-          <div
-            role="tablist"
-            aria-label="Backlinks view"
-            className="ml-auto tabs tabs-border tabs-xs w-fit"
+      {activeTab === "backlinks" ? (
+        <>
+          <BacklinksAhrefsFilterBar
+            filters={filters}
+            onApplied={() => onPageChange(1)}
+            maxConditions={
+              scope === "subfolder"
+                ? MAX_DATAFORSEO_FILTER_CONDITIONS -
+                  BACKLINKS_SUBFOLDER_FILTER_CONDITIONS -
+                  1
+                : undefined
+            }
+          />
+          <BacklinksResultsToolbar
+            totalCount={pagination.totalCount}
+            view={view}
+            linkStatus={filters.backlinks.values.linkStatus}
+            onViewChange={onViewChange}
+            onLinkStatusChange={handleLinkStatusChange}
+          />
+        </>
+      ) : (
+        <div className="flex flex-wrap items-center gap-2 px-4 py-2 border-b border-base-300">
+          <button
+            className={`btn btn-ghost btn-sm gap-1.5 ${filters.showFilters ? "btn-active" : ""}`}
+            onClick={() => filters.setShowFilters((current) => !current)}
+            title="Toggle table filters"
           >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view !== "all"}
-              className={`tab ${view !== "all" ? "tab-active" : ""}`}
-              title="Show each referring domain's strongest link; expand a row for the rest"
-              onClick={() => onViewChange(undefined)}
-            >
-              One per domain
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={view === "all"}
-              className={`tab ${view === "all" ? "tab-active" : ""}`}
-              title="List every individual backlink"
-              onClick={() => onViewChange("all")}
-            >
-              All links
-            </button>
-          </div>
-        ) : null}
-      </div>
+            <SlidersHorizontal className="size-3.5" />
+            Filters
+            {activeFilterCount > 0 ? (
+              <span className="badge badge-xs badge-primary border-0 text-primary-content">
+                {activeFilterCount}
+              </span>
+            ) : null}
+          </button>
+        </div>
+      )}
 
-      {filters.showFilters ? (
+      {activeTab !== "backlinks" && filters.showFilters ? (
         <BacklinksFilterPanel
           activeTab={activeTab}
           filters={filters}
           onApplied={() => onPageChange(1)}
-          // The subfolder url-prefix group (and, on the backlinks tab, the
-          // server-appended spam condition) shares the 8-condition budget.
           maxConditions={
             scope === "subfolder"
               ? MAX_DATAFORSEO_FILTER_CONDITIONS -
-                BACKLINKS_SUBFOLDER_FILTER_CONDITIONS -
-                (activeTab === "pages" ? 0 : 1)
+                BACKLINKS_SUBFOLDER_FILTER_CONDITIONS
               : undefined
           }
         />
       ) : null}
 
-      <div className="p-4">
+      <div className="overflow-x-auto p-2 md:p-3">
         {tabErrorMessage ? (
           <div className="alert alert-error mb-3">
             <span>{tabErrorMessage}</span>

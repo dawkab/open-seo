@@ -19,7 +19,7 @@ describe("buildBacklinksRowsApiFilters", () => {
         exclude: "spam",
         minDomainRank: 30,
         linkType: "dofollow",
-        hideLost: true,
+        linkStatus: "lost",
       }),
     ).toEqual([
       [["url_from", "ilike", "%blog%"], "or", ["url_from", "ilike", "%news%"]],
@@ -30,7 +30,7 @@ describe("buildBacklinksRowsApiFilters", () => {
       "and",
       ["dofollow", "=", true],
       "and",
-      ["is_lost", "=", false],
+      ["is_lost", "=", true],
     ]);
   });
 
@@ -127,7 +127,7 @@ describe("client condition count vs server condition budget", () => {
       {
         ...EMPTY_BACKLINKS_FILTERS,
         linkType: "nofollow",
-        hideLost: "true",
+        linkStatus: "new",
         hideBroken: "true",
       },
     ],
@@ -141,7 +141,7 @@ describe("client condition count vs server condition budget", () => {
         maxDomainRank: "90",
         minLinkAuthority: "2",
         linkType: "dofollow",
-        hideLost: "true",
+        linkStatus: "lost",
       },
     ],
   ];
