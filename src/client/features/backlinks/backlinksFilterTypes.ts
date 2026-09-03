@@ -7,14 +7,20 @@ import type {
 export type BacklinksTabFilterValues = {
   include: string;
   exclude: string;
+  searchPhrase: string;
+  searchIn: string;
   minDomainRank: string;
   maxDomainRank: string;
+  minPageFromRank: string;
+  maxPageFromRank: string;
   minLinkAuthority: string;
   maxLinkAuthority: string;
   minSpamScore: string;
   maxSpamScore: string;
   linkType: string;
-  hideLost: string;
+  itemType: string;
+  linkStatus: string;
+  platformType: string;
   hideBroken: string;
 };
 
@@ -43,14 +49,20 @@ export type TopPagesFilterValues = {
 export const EMPTY_BACKLINKS_FILTERS: BacklinksTabFilterValues = {
   include: "",
   exclude: "",
+  searchPhrase: "",
+  searchIn: "",
   minDomainRank: "",
   maxDomainRank: "",
+  minPageFromRank: "",
+  maxPageFromRank: "",
   minLinkAuthority: "",
   maxLinkAuthority: "",
   minSpamScore: "",
   maxSpamScore: "",
   linkType: "",
-  hideLost: "",
+  itemType: "",
+  linkStatus: "",
+  platformType: "",
   hideBroken: "",
 };
 
@@ -79,14 +91,20 @@ export const EMPTY_TOP_PAGES_FILTERS: TopPagesFilterValues = {
 export const BACKLINKS_FILTER_FIELDS = [
   "include",
   "exclude",
+  "searchPhrase",
+  "searchIn",
   "minDomainRank",
   "maxDomainRank",
+  "minPageFromRank",
+  "maxPageFromRank",
   "minLinkAuthority",
   "maxLinkAuthority",
   "minSpamScore",
   "maxSpamScore",
   "linkType",
-  "hideLost",
+  "itemType",
+  "linkStatus",
+  "platformType",
   "hideBroken",
 ] as const satisfies ReadonlyArray<keyof BacklinksTabFilterValues>;
 export const REFERRING_DOMAINS_FILTER_FIELDS = [
@@ -144,8 +162,17 @@ export function toBacklinksFiltersPayload(
   return {
     include: values.include.trim() || undefined,
     exclude: values.exclude.trim() || undefined,
+    searchPhrase: values.searchPhrase.trim() || undefined,
+    searchIn:
+      values.searchIn === "anchor" ||
+      values.searchIn === "title" ||
+      values.searchIn === "url"
+        ? values.searchIn
+        : undefined,
     minDomainRank: toNumberOrUndefined(values.minDomainRank),
     maxDomainRank: toNumberOrUndefined(values.maxDomainRank),
+    minPageFromRank: toNumberOrUndefined(values.minPageFromRank),
+    maxPageFromRank: toNumberOrUndefined(values.maxPageFromRank),
     minLinkAuthority: toNumberOrUndefined(values.minLinkAuthority),
     maxLinkAuthority: toNumberOrUndefined(values.maxLinkAuthority),
     minSpamScore: toNumberOrUndefined(values.minSpamScore),
@@ -154,7 +181,29 @@ export function toBacklinksFiltersPayload(
       values.linkType === "dofollow" || values.linkType === "nofollow"
         ? values.linkType
         : undefined,
-    hideLost: values.hideLost === "true" ? true : undefined,
+    itemType:
+      values.itemType === "anchor" ||
+      values.itemType === "image" ||
+      values.itemType === "meta" ||
+      values.itemType === "canonical" ||
+      values.itemType === "alternate" ||
+      values.itemType === "redirect"
+        ? values.itemType
+        : undefined,
+    linkStatus:
+      values.linkStatus === "new" || values.linkStatus === "lost"
+        ? values.linkStatus
+        : undefined,
+    platformType:
+      values.platformType === "cms" ||
+      values.platformType === "blogs" ||
+      values.platformType === "ecommerce" ||
+      values.platformType === "message-boards" ||
+      values.platformType === "wikis" ||
+      values.platformType === "news" ||
+      values.platformType === "organization"
+        ? values.platformType
+        : undefined,
     hideBroken: values.hideBroken === "true" ? true : undefined,
   };
 }

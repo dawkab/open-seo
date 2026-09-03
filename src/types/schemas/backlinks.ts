@@ -104,14 +104,32 @@ const optionalNumber = z
 export const backlinksRowsFiltersSchema = z.object({
   include: z.string().optional(),
   exclude: z.string().optional(),
+  searchPhrase: z.string().optional(),
+  searchIn: z.enum(["url", "anchor", "title"]).optional(),
   minDomainRank: optionalNumber,
   maxDomainRank: optionalNumber,
+  minPageFromRank: optionalNumber,
+  maxPageFromRank: optionalNumber,
   minLinkAuthority: optionalNumber,
   maxLinkAuthority: optionalNumber,
   minSpamScore: optionalNumber,
   maxSpamScore: optionalNumber,
-  linkType: z.enum(["dofollow", "nofollow"]).optional(),
-  hideLost: z.boolean().optional(),
+  linkType: z.enum(["dofollow", "nofollow", "ugc"]).optional(),
+  itemType: z
+    .enum(["anchor", "image", "meta", "canonical", "alternate", "redirect"])
+    .optional(),
+  linkStatus: z.enum(["new", "lost"]).optional(),
+  platformType: z
+    .enum([
+      "cms",
+      "blogs",
+      "ecommerce",
+      "message-boards",
+      "wikis",
+      "news",
+      "organization",
+    ])
+    .optional(),
   hideBroken: z.boolean().optional(),
   /** Exact-match on the linking domain; used to expand one domain's links. */
   domainFrom: z.string().max(255).optional(),
@@ -152,8 +170,11 @@ export const backlinksSortOrderSchema = z.enum(["asc", "desc"]);
 export const backlinksRowsSortFieldSchema = z.enum([
   "rank",
   "domainRank",
+  "pageFromRank",
+  "pageKeywords",
   "spamScore",
   "firstSeen",
+  "pageFromExternalLinks",
 ]);
 export const referringDomainsSortFieldSchema = z.enum([
   "domain",

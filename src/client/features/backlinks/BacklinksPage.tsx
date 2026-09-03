@@ -114,7 +114,6 @@ export function BacklinksPage({
     searchState,
     filters,
   });
-
   const {
     history,
     isLoaded: historyLoaded,

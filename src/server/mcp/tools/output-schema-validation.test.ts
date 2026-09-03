@@ -161,7 +161,7 @@ describe("get_backlinks_profile MCP tool", () => {
         filters: {
           include: "blog",
           linkType: "nofollow",
-          hideLost: true,
+          linkStatus: "new",
         },
         mode: "as_is",
         hideSpam: false,
@@ -180,7 +180,7 @@ describe("get_backlinks_profile MCP tool", () => {
         filters: {
           include: "blog",
           linkType: "nofollow",
-          hideLost: true,
+          linkStatus: "new",
         },
         mode: "as_is",
       },

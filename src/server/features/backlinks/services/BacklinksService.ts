@@ -8,6 +8,7 @@ import {
 import {
   profileBacklinksOverview,
   profileBacklinksRowsPage,
+  profileBacklinksTrends,
   profileReferringDomainsPage,
   profileTopPagesPage,
   type BacklinksCache,
@@ -50,6 +51,23 @@ function createBacklinksService(cache: BacklinksCache = defaultCache) {
       });
 
       return profileBacklinksOverview(
+        cache,
+        cacheKey,
+        input,
+        billingCustomer,
+        creditFeature,
+      );
+    },
+    async profileTrends(
+      input: BacklinksLookupInput,
+      billingCustomer: BillingCustomerContext,
+      creditFeature?: CreditFeature,
+    ) {
+      const cacheKey = await buildCacheKey("backlinks:trends", {
+        ...buildTargetCacheInput(input, billingCustomer),
+      });
+
+      return profileBacklinksTrends(
         cache,
         cacheKey,
         input,

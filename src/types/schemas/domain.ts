@@ -48,6 +48,19 @@ export const domainOverviewSchema = z.object({
   scope: researchScopeSchema.optional(),
   locationCode: z.number().int().positive().optional(),
   languageCode: z.string().min(2).max(8).optional(),
+  /** Bypass the daily R2 cache and refetch from providers. */
+  skipCache: z.boolean().optional(),
+});
+
+export const domainOrganicHistorySchema = z.object({
+  projectId: z.string().uuid(),
+  domain: z.string().min(1, "Domain is required").max(2048),
+  scope: researchScopeSchema.optional(),
+  locationCode: z.number().int().positive().optional(),
+  languageCode: z.string().min(2).max(8).optional(),
+  /** When true, fetch from DataForSEO if cache miss. Default: cache peek only. */
+  generate: z.boolean().optional(),
+  skipCache: z.boolean().optional(),
 });
 
 /* ------------------------------------------------------------------ */

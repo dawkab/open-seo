@@ -28,6 +28,22 @@ export const getBacklinksOverview = createServerFn({
     return profile.overview;
   });
 
+export const getBacklinksTrends = createServerFn({
+  method: "POST",
+})
+  .middleware(requireProjectContext)
+  .validator(backlinksOverviewInputSchema)
+  .handler(async ({ data, context }) => {
+    const profile = await BacklinksService.profileTrends(
+      {
+        target: data.target,
+        scope: data.scope,
+      },
+      context,
+    );
+    return profile.trends;
+  });
+
 export const getBacklinksRows = createServerFn({
   method: "POST",
 })

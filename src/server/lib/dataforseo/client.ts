@@ -108,6 +108,10 @@ export function createDataforseoClient(customer: BillingCustomerContext) {
     },
     domain: {
       rankOverview: meter(customer, (s) => s.fetchDomainRankOverview),
+      historicalRankOverview: meter(
+        customer,
+        (s) => s.fetchHistoricalRankOverview,
+      ),
       rankedKeywords: meter(customer, (s) => s.fetchRankedKeywords),
       relevantPages: meter(customer, (s) => s.fetchRelevantPages),
     },

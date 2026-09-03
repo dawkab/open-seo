@@ -8,11 +8,13 @@ import type {
   getBacklinksReferringDomains,
   getBacklinksRows,
   getBacklinksTopPages,
+  getBacklinksTrends,
 } from "@/serverFunctions/backlinks";
 
 export type BacklinksOverviewData = Awaited<
   ReturnType<typeof getBacklinksOverview>
 >;
+export type BacklinksTrendsData = Awaited<ReturnType<typeof getBacklinksTrends>>;
 export type BacklinksRowsPageData = Awaited<
   ReturnType<typeof getBacklinksRows>
 >;

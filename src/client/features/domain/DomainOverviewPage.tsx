@@ -18,17 +18,17 @@ import {
   getDomainSearchValidationErrors,
 } from "@/client/features/domain/domainSearchValidation";
 import { useDomainOverviewQuery } from "@/client/features/domain/hooks/useDomainOverviewQuery";
+import { useDomainOrganicHistory } from "@/client/features/domain/hooks/useDomainOrganicHistory";
 import { DomainOverviewLoadingState } from "@/client/features/domain/components/DomainOverviewLoadingState";
+import { DomainAuthorityOverview } from "@/client/features/domain/components/DomainAuthorityOverview";
 import { DomainHistorySection } from "@/client/features/domain/components/DomainHistorySection";
 import { DomainSearchCard } from "@/client/features/domain/components/DomainSearchCard";
 import { KeywordsTab } from "@/client/features/domain/components/KeywordsTab";
 import { PagesTab } from "@/client/features/domain/components/PagesTab";
-import { StatCard } from "@/client/features/domain/components/StatCard";
 import { SearchTabStrip } from "@/client/features/search-tabs/SearchTabStrip";
 import type { SearchTabInput } from "@/client/features/search-tabs/types";
 import { useSearchTabNavigation } from "@/client/features/search-tabs/useSearchTabNavigation";
 import {
-  formatMetric,
   getDefaultSortOrder,
   getResearchInputPath,
   toSortOrderSearchParam,
@@ -519,12 +519,13 @@ export function DomainOverviewPage({
     navigateToInput: navigateToSearchTab,
   });
 
-  // domain_rank_overview can't be narrowed: its metrics always cover the
-  // hostname plus subdomains, so anything narrower needs a label.
-  const overviewMetricsHint =
-    state.overview && state.overview.scope !== "subdomains"
-      ? "Whole domain incl. subdomains"
-      : undefined;
+  // Charts peek the organic-history cache on mount; Generate fetches if missing.
+  const organicHistory = useDomainOrganicHistory({
+    projectId,
+    domain: routeState.domain,
+    scope: routeState.scope,
+    locationCode: routeState.sentLocationCode,
+  });
 
   const tabControls = routeState.domain ? (
     <div className="flex flex-col gap-2">
@@ -602,24 +603,26 @@ export function DomainOverviewPage({
                 {RESEARCH_SCOPE_LABELS[state.overview.scope]}
               </span>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <StatCard
-                label="Estimated Organic Traffic"
-                value={formatMetric(
-                  state.overview.organicTraffic,
-                  state.overview.hasData,
-                )}
-                hint={overviewMetricsHint}
-              />
-              <StatCard
-                label="Organic Keywords"
-                value={formatMetric(
-                  state.overview.organicKeywords,
-                  state.overview.hasData,
-                )}
-                hint={overviewMetricsHint}
-              />
-            </div>
+            <DomainAuthorityOverview
+              overview={state.overview}
+              refresh={{
+                projectId,
+                domain: routeState.domain,
+                scope: routeState.scope,
+                locationCode: routeState.sentLocationCode,
+              }}
+              charts={{
+                history: organicHistory.history,
+                loading: organicHistory.loading,
+                errorMessage: organicHistory.errorMessage,
+                fromCache: organicHistory.fromCache,
+                historyLoaded: organicHistory.historyLoaded,
+                trafficUnlocked: organicHistory.trafficUnlocked,
+                positionsUnlocked: organicHistory.positionsUnlocked,
+                onGenerateTraffic: organicHistory.requestTraffic,
+                onGeneratePositions: organicHistory.requestPositions,
+              }}
+            />
 
             {!state.overview.hasData ? (
               <div className="alert alert-info">

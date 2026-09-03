@@ -113,6 +113,7 @@ export function BacklinksTable({
     <AppDataTable
       table={table}
       fixedLayout
+      className="text-xs [&_th]:text-[11px] [&_th]:font-semibold [&_td]:align-top"
       getRowClassName={(row) =>
         row.original.kind !== "link" || row.original.depth > 0
           ? "bg-base-200/30"
