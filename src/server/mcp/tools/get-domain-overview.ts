@@ -94,6 +94,9 @@ export const getDomainOverviewTool = {
       `Target: ${result.displayTarget} (scope: ${result.scope})`,
       `Organic traffic: ${result.organicTraffic ?? "?"}`,
       `Organic keywords: ${result.organicKeywords ?? "?"}`,
+      `Top 3 keywords: ${result.top3Keywords ?? "?"}`,
+      `Traffic value: ${result.trafficValue ?? "?"}`,
+      `Domain rating: ${result.domainRating ?? result.domainRank ?? "?"}`,
       `Backlinks: ${result.backlinks ?? "?"}`,
       `Referring domains: ${result.referringDomains ?? "?"}`,
       ...(result.scope === "subdomains"

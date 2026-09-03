@@ -2,35 +2,19 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { RESEARCH_SCOPE_LABELS } from "@/shared/researchScope";
 import { HeaderHelpLabel } from "@/client/features/keywords/components";
-import {
-  BacklinksNewLostChart,
-  BacklinksTrendChart,
-} from "./BacklinksPageCharts";
-import { LockedTrendChart } from "./BacklinksTrendChartUnlock";
 import type { BacklinksOverviewData } from "./backlinksPageTypes";
-import type { BacklinksTrendsData } from "./backlinksPageTypes";
 import { formatRelativeTimestamp } from "./backlinksPageUtils";
 
 type SummaryStat = { label: string; value: string; description: string };
-
-type TrendsPanelState = {
-  data: BacklinksTrendsData | undefined;
-  loading: boolean;
-  errorMessage: string | null;
-  requested: boolean;
-  onRequest: () => void;
-};
 
 export function BacklinksOverviewPanels({
   projectId,
   data,
   summaryStats,
-  trends,
 }: {
   projectId: string;
   data: BacklinksOverviewData;
   summaryStats: SummaryStat[];
-  trends: TrendsPanelState;
 }) {
   return (
     <>
@@ -61,18 +45,13 @@ export function BacklinksOverviewPanels({
         <span>Target: {data.displayTarget}</span>
         <span>-</span>
         <span>Updated {formatRelativeTimestamp(data.fetchedAt)}</span>
-        {/* history/live can't exclude subdomains, so say so rather than imply
-            the charts match the domain-scoped totals. */}
-        {data.scope === "domain" ? (
-          <span>- Trends include subdomains</span>
-        ) : null}
       </div>
-      <OverviewGrid data={data} summaryStats={summaryStats} trends={trends} />
+      <SummaryStatsBar summaryStats={summaryStats} />
       {data.scope === "exact_url" ? (
         <div className="alert alert-info">
           <span>
             Showing backlinks for this exact page. Switch the scope to Domain or
-            Subdomains for site-wide results — trend charts need one of those.
+            Subdomains for site-wide results.
           </span>
         </div>
       ) : null}
@@ -80,8 +59,8 @@ export function BacklinksOverviewPanels({
         <div className="alert alert-info">
           <span>
             Showing backlinks pointing into this subfolder. Counts come from
-            filtered backlink totals; rank, trends, and the referring-domains
-            breakdown need Domain or Subdomains scope.
+            filtered backlink totals; rank and the referring-domains breakdown
+            need Domain or Subdomains scope.
           </span>
         </div>
       ) : null}
@@ -89,114 +68,24 @@ export function BacklinksOverviewPanels({
   );
 }
 
-function OverviewGrid({
-  data,
-  summaryStats,
-  trends,
-}: {
-  data: BacklinksOverviewData;
-  summaryStats: SummaryStat[];
-  trends: TrendsPanelState;
-}) {
-  // Trend charts need history/live, which only takes a whole hostname.
-  const domainScope = data.scope === "domain" || data.scope === "subdomains";
-
+/** Compact full-width stats strip so the links table stays near the top. */
+function SummaryStatsBar({ summaryStats }: { summaryStats: SummaryStat[] }) {
   return (
-    <div
-      className={`grid grid-cols-1 gap-3 ${domainScope ? "md:grid-cols-2 xl:grid-cols-3" : ""}`}
-    >
-      <SummaryStatsGrid data={data} summaryStats={summaryStats} />
-      {domainScope ? <TrendPanels trends={trends} /> : null}
-    </div>
-  );
-}
-
-function SummaryStatsGrid({
-  data,
-  summaryStats,
-}: {
-  data: BacklinksOverviewData;
-  summaryStats: SummaryStat[];
-}) {
-  const hasTrendPanels = data.scope === "domain" || data.scope === "subdomains";
-  const cardClassName = `card bg-base-100 border border-base-300 ${hasTrendPanels ? "md:col-span-2 xl:col-span-1" : ""}`;
-
-  return (
-    <div className={cardClassName}>
-      <div className="card-body p-4 xl:h-full">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-5 xl:gap-y-6">
-          {summaryStats.map((item) => (
-            <div key={item.label}>
-              <div className="text-xs uppercase tracking-wide text-base-content/55">
-                <HeaderHelpLabel
-                  label={item.label}
-                  helpText={item.description}
-                />
-              </div>
-              <p className="text-2xl font-semibold">{item.value}</p>
+    <div className="rounded-xl border border-base-300 bg-base-100">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-3 px-3 py-3 sm:grid-cols-4 lg:grid-cols-7">
+        {summaryStats.map((item) => (
+          <div key={item.label} className="min-w-0">
+            <div className="text-[11px] uppercase tracking-wide text-base-content/55">
+              <HeaderHelpLabel
+                label={item.label}
+                helpText={item.description}
+              />
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function TrendPanels({ trends }: { trends: TrendsPanelState }) {
-  const chartData =
-    trends.requested && !trends.loading ? trends.data : undefined;
-
-  return (
-    <>
-      <TrendCard
-        title="Backlink growth"
-        description="Backlinks and referring domains over the last year"
-      >
-        {chartData ? (
-          <BacklinksTrendChart data={chartData.trends} />
-        ) : (
-          <LockedTrendChart
-            onGenerate={trends.onRequest}
-            isLoading={trends.loading}
-            errorMessage={trends.errorMessage}
-          />
-        )}
-      </TrendCard>
-      <TrendCard
-        title="New vs lost"
-        description="Backlink acquisition and attrition"
-      >
-        {chartData ? (
-          <BacklinksNewLostChart data={chartData.newLostTrends} />
-        ) : (
-          <LockedTrendChart
-            onGenerate={trends.onRequest}
-            isLoading={trends.loading}
-            errorMessage={trends.errorMessage}
-          />
-        )}
-      </TrendCard>
-    </>
-  );
-}
-
-function TrendCard({
-  children,
-  description,
-  title,
-}: {
-  children: React.ReactNode;
-  description: string;
-  title: string;
-}) {
-  return (
-    <div className="card bg-base-100 border border-base-300">
-      <div className="card-body gap-2 p-4">
-        <div>
-          <h2 className="text-sm font-medium">{title}</h2>
-          <p className="text-xs text-base-content/55">{description}</p>
-        </div>
-        {children}
+            <p className="text-lg font-semibold tabular-nums leading-tight">
+              {item.value}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   );

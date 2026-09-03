@@ -17,6 +17,9 @@ import {
 import { Ga4Card } from "@/client/features/dashboard/Ga4Card";
 import { McpConnectCard } from "@/client/features/dashboard/McpConnectCard";
 import { WorkspaceMergeBanner } from "@/client/features/dashboard/WorkspaceMergeBanner";
+import { DomainAuthorityOverview } from "@/client/features/domain/components/DomainAuthorityOverview";
+import { useDomainOrganicHistory } from "@/client/features/domain/hooks/useDomainOrganicHistory";
+import { visitTriggeredQueryOptions } from "@/client/lib/visitTriggeredCache";
 import { getStandardErrorMessage } from "@/client/lib/error-messages";
 import type { DashboardActivation } from "@/server/features/dashboard/services/DashboardService";
 import {
@@ -25,6 +28,7 @@ import {
   markDashboardCompetitorClicked,
   refreshDashboardBacklinkSnapshot,
 } from "@/serverFunctions/dashboard";
+import { getDomainOverview } from "@/serverFunctions/domain";
 import { setProjectDomain } from "@/serverFunctions/projects";
 import type { DashboardHeroStep } from "@/types/schemas/dashboard";
 
@@ -247,6 +251,27 @@ export function DashboardPage({ projectId }: { projectId: string }) {
   const activation = activationQuery.data;
   const overview = overviewQuery.data;
 
+  const domainStrengthQuery = useQuery({
+    queryKey: ["dashboardDomainStrength", projectId, activation?.domain],
+    enabled: Boolean(activation?.domain),
+    queryFn: () =>
+      getDomainOverview({
+        data: {
+          projectId,
+          domain: activation!.domain!,
+          scope: "subdomains",
+        },
+      }),
+    ...visitTriggeredQueryOptions,
+  });
+
+  const domainCharts = useDomainOrganicHistory({
+    projectId,
+    domain: activation?.domain ?? "",
+    scope: "subdomains",
+    locationCode: undefined,
+  });
+
   // Visit-triggered backlink snapshot: fire once per page view when the
   // overview reports a missing or stale snapshot for a project with a domain.
   // The server re-checks freshness, so a stray double-fire costs nothing.
@@ -309,6 +334,40 @@ export function DashboardPage({ projectId }: { projectId: string }) {
         <WorkspaceMergeBanner />
 
         <OnboardingChecklist projectId={projectId} activation={activation} />
+
+        {activation.domain ? (
+          domainStrengthQuery.isPending ? (
+            <div className="skeleton h-56 w-full rounded-xl" aria-busy />
+          ) : domainStrengthQuery.data ? (
+            <DomainAuthorityOverview
+              overview={domainStrengthQuery.data}
+              title={activation.domain}
+              refresh={{
+                projectId,
+                domain: activation.domain,
+                scope: "subdomains",
+              }}
+              charts={{
+                history: domainCharts.history,
+                loading: domainCharts.loading,
+                errorMessage: domainCharts.errorMessage,
+                unlocked: domainCharts.hasCharts,
+                fromCache: domainCharts.fromCache,
+                onGenerate: domainCharts.requestHistory,
+              }}
+              action={
+                <Link
+                  to="/p/$projectId/domain"
+                  params={{ projectId }}
+                  search={{ domain: activation.domain, scope: "subdomains" }}
+                  className="text-sm font-medium text-primary hover:underline"
+                >
+                  Domain overview
+                </Link>
+              }
+            />
+          ) : null
+        ) : null}
 
         {/* Every card is half width on large screens (only the checklist spans).
           Cards with data render before setup pitches and empty states. */}

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   DataforseoLabsGoogleDomainRankOverviewLiveRequestInfo,
+  DataforseoLabsGoogleHistoricalRankOverviewLiveRequestInfo,
   DataforseoLabsGoogleKeywordIdeasLiveRequestInfo,
   DataforseoLabsGoogleKeywordOverviewLiveRequestInfo,
   DataforseoLabsGoogleKeywordSuggestionsLiveRequestInfo,
@@ -9,6 +10,7 @@ import {
   DataforseoLabsGoogleRelevantPagesLiveRequestInfo,
   DataforseoLabsGoogleSerpCompetitorsLiveRequestInfo,
   type DataforseoLabsDomainRankOverviewLiveItem,
+  type DataforseoLabsGoogleHistoricalRankOverviewLiveItem,
   type DataforseoLabsGoogleKeywordOverviewLiveItem,
   type DataforseoLabsRelatedKeywordsLiveItem,
   type DataforseoLabsRelevantPagesLiveItem,
@@ -188,6 +190,31 @@ export async function fetchDomainRankOverview(input: {
       location_code: input.locationCode,
       language_code: input.languageCode,
       limit: 1,
+    }),
+  ]);
+  const task = assertOk(response);
+  return {
+    data: task.result?.[0]?.items ?? [],
+    billing: buildTaskBilling(task),
+  };
+}
+
+export async function fetchHistoricalRankOverview(input: {
+  target: string;
+  locationCode: number;
+  languageCode: string;
+  /** Inclusive start date yyyy-mm-dd. */
+  dateFrom?: string;
+}): Promise<
+  DataforseoApiResponse<DataforseoLabsGoogleHistoricalRankOverviewLiveItem[]>
+> {
+  const response = await labsApi().googleHistoricalRankOverviewLive([
+    new DataforseoLabsGoogleHistoricalRankOverviewLiveRequestInfo({
+      target: input.target,
+      location_code: input.locationCode,
+      language_code: input.languageCode,
+      date_from: input.dateFrom,
+      correlate: true,
     }),
   ]);
   const task = assertOk(response);

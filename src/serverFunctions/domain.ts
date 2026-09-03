@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { requireProjectContext } from "@/serverFunctions/middleware";
 import {
   domainOverviewSchema,
+  domainOrganicHistorySchema,
   domainKeywordSuggestionsSchema,
   domainKeywordsPageRequestSchema,
   domainPagesPageRequestSchema,
@@ -32,6 +33,23 @@ export const getDomainOverview = createServerFn({ method: "POST" })
     }
 
     return DomainService.getOverview(input, context);
+  });
+
+export const getDomainOrganicHistory = createServerFn({ method: "POST" })
+  .middleware(requireProjectContext)
+  .validator(domainOrganicHistorySchema)
+  .handler(async ({ data, context }) => {
+    const input = {
+      ...data,
+      ...resolveLabsMarket(data, context.project),
+      projectId: context.projectId,
+    };
+    if (shouldUseDomainE2eFixtures()) {
+      const fixtures = await getDomainE2eFixtures();
+      return fixtures.getFixtureOrganicHistory?.(input.domain) ?? null;
+    }
+
+    return DomainService.getOrganicHistory(input, context);
   });
 
 export const getDomainKeywordSuggestions = createServerFn({ method: "POST" })

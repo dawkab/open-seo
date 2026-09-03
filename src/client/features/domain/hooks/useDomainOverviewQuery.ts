@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getDomainOverview } from "@/serverFunctions/domain";
+import { visitTriggeredQueryOptions } from "@/client/lib/visitTriggeredCache";
 import type { ResearchScope } from "@/shared/researchScope";
 
 type Input = {
@@ -30,6 +31,6 @@ export function useDomainOverviewQuery(input: Input) {
           locationCode: input.locationCode,
         },
       }),
-    staleTime: 5 * 60_000,
+    ...visitTriggeredQueryOptions,
   });
 }

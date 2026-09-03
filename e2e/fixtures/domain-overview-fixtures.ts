@@ -9,10 +9,63 @@ export function getFixtureOverview(domain: string) {
     displayTarget: target?.display ?? domain,
     organicTraffic: 373,
     organicKeywords: 307,
-    backlinks: null,
-    referringDomains: null,
+    trafficValue: 420,
+    domainRating: 26,
+    domainRank: 28,
+    backlinks: 269,
+    referringDomains: 32,
+    top3Keywords: 119,
+    top10Keywords: 180,
+    top50Keywords: 250,
+    top100Keywords: 307,
     hasData: true,
     fetchedAt: "2026-05-19T00:00:00.000Z",
+  };
+}
+
+export function getFixtureOrganicHistory(domain: string) {
+  const overview = getFixtureOverview(domain);
+  return {
+    domain: overview.domain,
+    history: [
+      {
+        monthKey: "2025-06",
+        label: "Jun 2025",
+        traffic: 280,
+        keywords: 250,
+        pos1to3: 90,
+        pos4to10: 50,
+        pos11to20: 40,
+        pos21to50: 40,
+        pos51plus: 30,
+      },
+      {
+        monthKey: "2025-07",
+        label: "Jul 2025",
+        traffic: 310,
+        keywords: 270,
+        pos1to3: 100,
+        pos4to10: 55,
+        pos11to20: 45,
+        pos21to50: 40,
+        pos51plus: 30,
+      },
+      {
+        monthKey: "2025-08",
+        label: "Aug 2025",
+        traffic: 373,
+        keywords: 307,
+        pos1to3: 119,
+        pos4to10: 61,
+        pos11to20: 50,
+        pos21to50: 40,
+        pos51plus: 37,
+      },
+    ],
+    fetchedAt: "2026-05-19T00:00:00.000Z",
+    scope: overview.scope,
+    displayTarget: overview.displayTarget,
+    fromCache: true,
   };
 }
 

@@ -15,7 +15,6 @@ import type {
   BacklinksSearchState,
   BacklinksTabRows,
   BacklinksTopPagesData,
-  BacklinksTrendsData,
 } from "./backlinksPageTypes";
 import { buildSummaryStats } from "./backlinksPageUtils";
 import type { BacklinksDomainExpansion } from "./useBacklinksDomainExpansion";
@@ -49,13 +48,6 @@ type BacklinksBodyProps = {
   onSortingChange: OnChangeFn<SortingState>;
   onTabChange: (tab: BacklinksSearchState["tab"]) => void;
   onViewChange: (view: "all" | undefined) => void;
-  trends: {
-    data: BacklinksTrendsData | undefined;
-    loading: boolean;
-    errorMessage: string | null;
-    requested: boolean;
-    onRequest: () => void;
-  };
   searchTabs: {
     activeTabId: string | null;
     tabs: SearchTab[];
@@ -89,7 +81,6 @@ export function BacklinksBody({
   onSortingChange,
   onTabChange,
   onViewChange,
-  trends,
   searchTabs,
 }: BacklinksBodyProps) {
   const tabRows = useMemo<BacklinksTabRows>(
@@ -160,7 +151,6 @@ export function BacklinksBody({
         projectId={projectId}
         data={overviewData}
         summaryStats={summaryStats}
-        trends={trends}
       />
       <BacklinksResultsCard
         projectId={projectId}
